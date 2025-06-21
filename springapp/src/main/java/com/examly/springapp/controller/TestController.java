@@ -4,8 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.examly.springapp.model.Job;
 import com.examly.springapp.service.JobService;
 
+import java.util.*;
 @RestController
 public class TestController {
 
@@ -18,7 +20,7 @@ public class TestController {
     }
 
     @GetMapping("api/test/job")
-    public Job getJobs()
+    public List<Job> getJobs()
     {
         return jobService.getJobs();
     }
