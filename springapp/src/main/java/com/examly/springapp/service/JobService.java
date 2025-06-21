@@ -13,8 +13,12 @@ public class JobService {
         public JobService()
         {
             li.add(new Job(1,"associate","training","lti","bhubaneshwar"));
-            li.add(new Job(2,"specialist","training","lti","bhubaneshwar"));
-            li.add(new Job(3,"","training","lti","bhubaneshwar"));
+            li.add(new Job(2,"specialist","thinking","mindtree","Mumbai"));
+            li.add(new Job(3,"developer","development","ltimindtree","hyderabad"));
 
+        }
+        public List<Job> getJobs()
+        {
+            return li;
         }
 }
