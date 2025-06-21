@@ -10,4 +10,10 @@ public class TestController {
     {
         return "Welcome to Job Application Project";
     }
+
+    @GetMapping("api/test/job")
+    public Job getJobs()
+    {
+        return 
+    }
 }
