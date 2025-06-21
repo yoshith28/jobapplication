@@ -12,6 +12,7 @@ public class JobService {
         
         public JobService()
         {
+            li = new ArrayList<>();
             li.add(new Job(1,"associate","training","lti","bhubaneshwar"));
             li.add(new Job(2,"specialist","thinking","mindtree","Mumbai"));
             li.add(new Job(3,"developer","development","ltimindtree","hyderabad"));
