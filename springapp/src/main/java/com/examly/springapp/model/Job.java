@@ -1,6 +1,11 @@
 package com.examly.springapp.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Job {
+    @Id
     private int jobId;
     private String title;
     private String description;
