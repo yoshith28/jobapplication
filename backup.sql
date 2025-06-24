@@ -47,8 +47,30 @@ CREATE TABLE `job` (
 
 LOCK TABLES `job` WRITE;
 /*!40000 ALTER TABLE `job` DISABLE KEYS */;
-INSERT INTO `job` VALUES (0,'Tech Corp','Develop and maintain software','New York','Software Developer');
+INSERT INTO `job` VALUES (0,'Tech Corp','Develop and maintain software','New York','Software Developer'),(1,'abcdef','smm','hyd','SDE'),(2,'abcdef','smm','hyd','SDE'),(3,'abcdef','smm','hyd','SDE');
 /*!40000 ALTER TABLE `job` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `job_seq`
+--
+
+DROP TABLE IF EXISTS `job_seq`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `job_seq` (
+  `next_val` bigint(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `job_seq`
+--
+
+LOCK TABLES `job_seq` WRITE;
+/*!40000 ALTER TABLE `job_seq` DISABLE KEYS */;
+INSERT INTO `job_seq` VALUES (101);
+/*!40000 ALTER TABLE `job_seq` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
@@ -60,4 +82,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-24 15:53:41
+-- Dump completed on 2025-06-24 16:08:35

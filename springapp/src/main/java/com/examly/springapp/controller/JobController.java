@@ -32,12 +32,12 @@ public class JobController {
     }
 
     @PutMapping("/{jobId}")
-    public Job updateJob(@RequestBody Job job, @PathVariable int jobId) {
+    public ResponseEntity<Job> updateJob(@RequestBody Job job, @PathVariable int jobId) {
         Job j = jobServiceImpl.updateJob(job, jobId);
         if(j != null) {
-            return job;
+            return new ResponseEntity<>(job, HttpStatus.valueOf(200));
         }
-        return null;
+        return new ResponseEntity<>(HttpStatus.valueOf(500));
     }
 
 }

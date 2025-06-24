@@ -16,7 +16,7 @@ public class JobServiceImpl implements JobService {
     @Override
     public boolean addJob(Job job) {
         Optional<Job> op = jobRepository.findById(job.getJobId());
-        if(op.isEmpty()) {
+        if(!op.isEmpty()) {
             jobRepository.save(job);
             return true;
         }
@@ -25,8 +25,17 @@ public class JobServiceImpl implements JobService {
 
     @Override
     public Job updateJob(Job job, int jobId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateJob'");
+        Optional<Job> op = jobRepository.findById(jobId);
+        if(!op.isEmpty()) {
+            Job j = op.get();
+            j.setTitle(job.getTitle());
+            j.setDescription(job.get);
+            j.setCompany(null);
+            j.setLocation(null);
+
+        }
+        return null;
+        
     }
 
     
