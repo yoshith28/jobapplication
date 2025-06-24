@@ -1,0 +1,43 @@
+package com.examly.springapp.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.examly.springapp.model.Job;
+import com.examly.springapp.service.JobServiceImpl;
+
+@RestController
+@RequestMapping("/api/jobs")
+public class JobController {
+
+    @Autowired
+    JobServiceImpl jobServiceImpl;
+
+    @PostMapping
+    public ResponseEntity<Job> addJob(@RequestBody Job job) {
+        boolean flag = jobServiceImpl.addJob(job);
+        if(flag) {
+            return new ResponseEntity<>(job, HttpStatus.valueOf(201));
+
+        }
+        return new ResponseEntity<>(HttpStatus.valueOf(500));
+
+    }
+
+    @PutMapping("/{jobId}")
+    public Job updateJob(@RequestBody Job job, @PathVariable int jobId) {
+        Job j = jobServiceImpl.updateJob(job, jobId);
+        if(j != null) {
+            return job;
+        }
+        return null;
+    }
+
+}
