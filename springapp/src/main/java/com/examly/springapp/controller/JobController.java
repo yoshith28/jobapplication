@@ -1,8 +1,12 @@
 package com.examly.springapp.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -35,7 +39,35 @@ public class JobController {
     public ResponseEntity<Job> updateJob(@RequestBody Job job, @PathVariable int jobId) {
         Job j = jobServiceImpl.updateJob(job, jobId);
         if(j != null) {
+            return new ResponseEntity<>(j, HttpStatus.valueOf(200));
+        }
+        return new ResponseEntity<>(HttpStatus.valueOf(500));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Job>> getJobs() {
+        List<Job> jobs = jobServiceImpl.getJobs();
+        if(jobs != null) {
+            return new ResponseEntity<>(jobs, HttpStatus.valueOf(200));
+        }
+        return new ResponseEntity<>(HttpStatus.valueOf(500));
+    }
+
+    @GetMapping("/{jobId}")
+    public ResponseEntity<Job> getJobById(@PathVariable int jobId) {
+        Job job = jobServiceImpl.getJobById(jobId);
+        if(job != null) {
             return new ResponseEntity<>(job, HttpStatus.valueOf(200));
+        }
+        return new ResponseEntity<>(HttpStatus.valueOf(500));
+    }
+
+    @DeleteMapping("/{jobId}")
+    public ResponseEntity<Boolean> deleteJobById(@PathVariable int jobId) {
+        boolean flag = jobServiceImpl.deleteJobById(jobId);
+
+        if(flag) {
+            return new ResponseEntity<>(flag, HttpStatus.valueOf(200));
         }
         return new ResponseEntity<>(HttpStatus.valueOf(500));
     }

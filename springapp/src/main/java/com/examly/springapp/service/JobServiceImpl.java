@@ -1,5 +1,6 @@
 package com.examly.springapp.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,13 +30,36 @@ public class JobServiceImpl implements JobService {
         if(!op.isEmpty()) {
             Job j = op.get();
             j.setTitle(job.getTitle());
-            j.setDescription(job.get);
-            j.setCompany(null);
-            j.setLocation(null);
-
+            j.setDescription(job.getDescription());
+            j.setCompany(job.getCompany());
+            j.setLocation(job.getLocation());
+            return jobRepository.save(j);
         }
         return null;
         
+    }
+
+    public List<Job> getJobs() {
+        return jobRepository.findAll();
+    }
+
+    public Job getJobById(int jobId) {
+        Optional<Job> op = jobRepository.findById(jobId);
+        Job job = op.get();
+        if(job != null) {
+            return job;
+        }
+        return null;
+    }
+
+    public boolean deleteJobById(int jobId) {
+        Optional<Job> op = jobRepository.findById(jobId);
+        Job job = op.get();
+        if(job != null) {
+            jobRepository.deleteById(jobId);
+            return true;
+        }
+        return false;
     }
 
     

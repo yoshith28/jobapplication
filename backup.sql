@@ -47,7 +47,7 @@ CREATE TABLE `job` (
 
 LOCK TABLES `job` WRITE;
 /*!40000 ALTER TABLE `job` DISABLE KEYS */;
-INSERT INTO `job` VALUES (0,'Tech Corp','Develop and maintain software','New York','Software Developer'),(1,'abcdef','smm','hyd','SDE'),(2,'abcdef','smm','hyd','SDE'),(3,'abcdef','smm','hyd','SDE');
+INSERT INTO `job` VALUES (0,'Tech Corp','Develop and maintain software','New York','Software Developer'),(1,'abcdef','smm','hyd','SDE'),(2,'xyzuvw','always test casing','kuhdv','tester'),(3,'ijklmno','wandering','zwsexdcf','cloud');
 /*!40000 ALTER TABLE `job` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -82,4 +82,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-24 16:08:35
+-- Dump completed on 2025-06-24 16:23:35
