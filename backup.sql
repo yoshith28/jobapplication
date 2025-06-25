@@ -96,7 +96,7 @@ CREATE TABLE `job` (
 
 LOCK TABLES `job` WRITE;
 /*!40000 ALTER TABLE `job` DISABLE KEYS */;
-INSERT INTO `job` VALUES (0,'Tech Corp','Develop and maintain software','New York','Software Developer'),(1,'ambmall','debugging','france','java dev'),(2,'xyzuvw','always test casing','kuhdv','tester'),(52,'Tech Corp','Develop and maintain software','New York','Software Developer'),(102,'Tech Corp','Develop and maintain software','New York','Software Developer'),(152,'Tech Corp','Develop and maintain software','New York','Software Developer');
+INSERT INTO `job` VALUES (0,'Tech Corp','Develop and maintain software','New York','Software Developer'),(1,'ambmall','debugging','france','java dev'),(2,'xyzuvw','always test casing','kuhdv','tester'),(52,'Tech Corp','Develop and maintain software','New York','Software Developer'),(102,'Tech Corp','Develop and maintain software','New York','Software Developer'),(152,'Tech Corp','Develop and maintain software','New York','Software Developer'),(202,'Tech Corp','Develop and maintain software','New York','Software Developer'),(252,'Tech Corp','Develop and maintain software','New York','Software Developer');
 /*!40000 ALTER TABLE `job` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -118,7 +118,7 @@ CREATE TABLE `job_seq` (
 
 LOCK TABLES `job_seq` WRITE;
 /*!40000 ALTER TABLE `job_seq` DISABLE KEYS */;
-INSERT INTO `job_seq` VALUES (251);
+INSERT INTO `job_seq` VALUES (351);
 /*!40000 ALTER TABLE `job_seq` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -131,4 +131,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-24 16:40:19
+-- Dump completed on 2025-06-25 17:43:15
