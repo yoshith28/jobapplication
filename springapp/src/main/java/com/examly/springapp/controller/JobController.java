@@ -1,6 +1,7 @@
 package com.examly.springapp.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -54,9 +55,9 @@ public class JobController {
     }
 
     @GetMapping("/{jobId}")
-    public ResponseEntity<Job> getJobById(@PathVariable int jobId) {
-        Job job = jobServiceImpl.getJobById(jobId);
-        if(job != null) {
+    public ResponseEntity<Optional<Job>> getJobById(@PathVariable int jobId) {
+        Optional<Job> job = jobServiceImpl.getJobById(jobId);
+        if(job.isPresent()) {
             return new ResponseEntity<>(job, HttpStatus.valueOf(200));
         }
         return new ResponseEntity<>(HttpStatus.valueOf(500));

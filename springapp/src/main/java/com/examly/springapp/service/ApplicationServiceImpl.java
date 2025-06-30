@@ -2,13 +2,18 @@ package com.examly.springapp.service;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 import com.examly.springapp.model.Application;
+import com.examly.springapp.repository.ApplicationRepo;
 
 public class ApplicationServiceImpl implements ApplicationService {
 
+    @Autowired
+    ApplicationRepo applicationRepo;
     @Override
     public List<Application> getAllApllications() {
-        
+        return applicationRepo.findAll();
     }
 
     @Override
