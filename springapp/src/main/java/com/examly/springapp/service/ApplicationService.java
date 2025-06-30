@@ -1,0 +1,24 @@
+package com.examly.springapp.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.examly.springapp.model.Application;
+
+@Service
+public interface ApplicationService {
+
+    List<Application> getAllApllications();
+
+    Application getApplicationById(int id);
+
+    Application saveApplication(Application application);
+
+    Application upadteApplication(int id, Application application);
+
+    void deleteApplication(int id);
+
+
+
+}

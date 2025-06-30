@@ -43,14 +43,11 @@ public class JobServiceImpl implements JobService {
         return jobRepository.findAll();
     }
 
-    public Job getJobById(int jobId) {
-        Optional<Job> op = jobRepository.findById(jobId);
-        Job job = op.get();
-        if(job != null) {
-            return job;
-        }
-        return null;
+    public Optional<Job> getJobById(int jobId) {
+        return jobRepository.findById(jobId);
+        
     }
+    
 
     public boolean deleteJobById(int jobId) {
         Optional<Job> op = jobRepository.findById(jobId);
@@ -60,6 +57,21 @@ public class JobServiceImpl implements JobService {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public Job createJob(Job job) {
+        return jobRepository.save(job);
+    }
+
+    @Override
+    public List<Job> getAllJobs() {
+        return jobRepository.findAll();
+    }
+
+    @Override
+    public void deleteJob(int id) {
+        jobRepository.deleteById(id);
     }
 
     
