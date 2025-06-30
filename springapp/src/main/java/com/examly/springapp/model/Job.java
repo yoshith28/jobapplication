@@ -26,9 +26,18 @@ public class Job {
     @JsonManagedReference
     List<Application> applications;
 
+   
+    public Job(int jobId, String title, String description, String company, String location,
+            List<Application> applications) {
+        this.jobId = jobId;
+        this.title = title;
+        this.description = description;
+        this.company = company;
+        this.location = location;
+        this.applications = applications;
+    }
+
     
-
-
     public Job(int jobId, String title, String description, String company, String location) {
         this.jobId = jobId;
         this.title = title;
@@ -36,6 +45,8 @@ public class Job {
         this.company = company;
         this.location = location;
     }
+
+
     public Job() {
     }
     public int getJobId() {
@@ -68,7 +79,19 @@ public class Job {
     public void setLocation(String location) {
         this.location = location;
     }
+    @Override
+    public String toString() {
+        return "Job [jobId=" + jobId + ", title=" + title + ", description=" + description + ", company=" + company
+                + ", location=" + location + ", applications=" + applications + "]";
+    }
+    public List<Application> getApplications() {
+        return applications;
+    }
+    public void setApplications(List<Application> applications) {
+        this.applications = applications;
+    }
 
+    
     
 
 }
