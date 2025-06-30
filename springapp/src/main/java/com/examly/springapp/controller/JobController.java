@@ -27,7 +27,7 @@ public class JobController {
     @PostMapping
     public ResponseEntity<Job> addJob(@RequestBody Job job) {
         boolean flag = jobServiceImpl.addJob(job);
-        if(flag) {
+        if(!flag) {
             return new ResponseEntity<>(job, HttpStatus.valueOf(201));
 
         }
