@@ -1,10 +1,16 @@
 package com.examly.springapp.model;
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.annotation.Generated;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Job {
@@ -15,6 +21,10 @@ public class Job {
     private String description;
     private String company;
     private String location;
+
+    @OneToMany(mappedBy = "job", cascade = CascadeType.ALL, orphanRemoval = true) 
+    @JsonManagedReference
+    List<Application> applications;
 
     
 
