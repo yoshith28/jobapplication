@@ -17,4 +17,9 @@ public class AuthController {
 
     }
 
+    @PostMapping("/login")
+    public User userLogin(@RequestBody User user) {
+        return user;
+    }
+
 }
