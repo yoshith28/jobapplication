@@ -33,8 +33,15 @@ public class ApplicationServiceImpl implements ApplicationService {
         Optional<Application> op = applicationRepo.findById(id);
         if(op.isPresent()) {
             Application app = op.get();
-            app.se
+            app.setStatus(application.getStatus());
+            app.setYearsOfExperience(application.getYearsOfExperience());
+            app.setSkills(application.getSkills());
+            app.setApplicationDate(application.getApplicationDate());
+            app.setLocationPreference(application.getLocationPreference());
+            app.setJob(application.getJob());
+            return applicationRepo.save(app);
         }
+        return null;
     }
 
     @Override
