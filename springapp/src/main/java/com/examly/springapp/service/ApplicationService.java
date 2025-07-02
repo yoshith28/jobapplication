@@ -17,7 +17,7 @@ public interface ApplicationService {
 
     Application upadteApplication(int id, Application application);
 
-    void deleteApplication(int id);
+    boolean deleteApplication(int id);
 
 
 
