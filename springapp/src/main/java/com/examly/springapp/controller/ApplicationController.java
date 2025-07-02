@@ -35,6 +35,10 @@ public class ApplicationController {
 
     @GetMapping
     public List<Application> getAllApplications() {
+        List<Application> applications = applicationService.getAllApllications();
+        if(!applications.isEmpty()) {
+            return new ResponseEntity(applications, HttpStatus.valueOf(200));
+        }
         return applicationService.getAllApllications();
     }
 
