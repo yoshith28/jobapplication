@@ -15,13 +15,9 @@ public class JobServiceImpl implements JobService {
     @Autowired
     JobRepository jobRepository;
     @Override
-    public boolean addJob(Job job) {
-        Optional<Job> op = jobRepository.findById(job.getJobId());
-        if(!op.isEmpty()) {
-            jobRepository.save(job);
-            return true;
-        }
-        return false;
+    public Job createJob(Job job) {
+        
+        return jobRepository.save(job); 
     }
 
     @Override
@@ -59,10 +55,6 @@ public class JobServiceImpl implements JobService {
         return false;
     }
 
-    @Override
-    public Job createJob(Job job) {
-        return jobRepository.save(job);
-    }
 
     @Override
     public List<Job> getAllJobs() {

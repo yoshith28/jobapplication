@@ -1,6 +1,7 @@
 package com.examly.springapp.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,26 +20,31 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public Application getApplicationById(int id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getApplicationById'");
+        return applicationRepo.findById(id).orElse(null);
     }
 
     @Override
     public Application saveApplication(Application application) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saveApplication'");
+        return applicationRepo.save(application);
     }
 
     @Override
     public Application upadteApplication(int id, Application application) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'upadteApplication'");
+        Optional<Application> op = applicationRepo.findById(id);
+        if(op.isPresent()) {
+            Application app = op.get();
+            app.se
+        }
     }
 
     @Override
     public boolean deleteApplication(int id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteApplication'");
+        Optional<Application> application = applicationRepo.findById(id);
+        if(application.isPresent()) {
+            applicationRepo.deleteById(id);
+            return true;
+        }
+        return false;
     }
 
 }
