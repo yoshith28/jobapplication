@@ -27,7 +27,7 @@ public class ApplicationController {
         throw new AlreadyAppliedForJobException();
     }
 
-    @GetMapping
+    
 
 
 }
