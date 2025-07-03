@@ -1,5 +1,7 @@
 package com.examly.springapp.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +27,14 @@ public class ApplicationController {
             return new ResponseEntity<>(app, HttpStatus.valueOf(201));
         }
         throw new AlreadyAppliedForJobException();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Application>> getAllApplications() {
+        List<Application> applications = applicationService.getAllApllications();
+        if(!applications.isEmpty()) {
+            return new ResponseEntity<>(applications.isEmpty)
+        }
     }
 
     
