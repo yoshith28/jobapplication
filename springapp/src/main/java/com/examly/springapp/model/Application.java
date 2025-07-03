@@ -28,8 +28,8 @@ public class Application {
     @JoinColumn(name = "job_id", nullable = false)
     Job job;
 
-    // @ManyToOne
-    // private User user;
+    @ManyToOne
+    private User user;
 
     public int getApplicationId() {
         return applicationId;
