@@ -68,8 +68,9 @@ public class Application {
         this.locationPreference = locationPreference;
     }
    
+    
     public Application(int applicationId, String status, int yearsOfExperience, String skills, Date applicationDate,
-            String locationPreference, Job job) {
+            String locationPreference, Job job, User user) {
         this.applicationId = applicationId;
         this.status = status;
         this.yearsOfExperience = yearsOfExperience;
@@ -77,6 +78,7 @@ public class Application {
         this.applicationDate = applicationDate;
         this.locationPreference = locationPreference;
         this.job = job;
+        this.user = user;
     }
     public Application() {
     }
