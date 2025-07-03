@@ -17,7 +17,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     public Application saveApplication(Application application) {
         Application app = applicationRepo.findById(application.getApplicationId()).orElse(null);
         if(app != null) {
-            
+            return null;
         }
         return applicationRepo.save(application);
     }
