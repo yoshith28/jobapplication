@@ -15,7 +15,7 @@ public interface JobService {
 
     List<Job> getAllJobs();
 
-    void deleteJob(int id);
+    boolean deleteJob(int id);
 
 
 

@@ -62,8 +62,13 @@ public class JobServiceImpl implements JobService {
     }
 
     @Override
-    public void deleteJob(int id) {
-        jobRepository.deleteById(id);
+    public boolean deleteJob(int id) {
+        Job job = jobRepository.findById(id).orElse(null);
+        if(job != null) {
+            jobRepository.deleteById(id);
+            return true;
+        }
+        return false;
     }
 
     

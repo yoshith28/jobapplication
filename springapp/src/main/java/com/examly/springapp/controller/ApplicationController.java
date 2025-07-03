@@ -24,7 +24,7 @@ public class ApplicationController {
     @Autowired
     ApplicationService applicationService;
     @PostMapping
-    public ResponseEntity<Application> createJob(@RequestBody Application application) {
+    public ResponseEntity<Application> createApplication(@RequestBody Application application) {
         Application app = applicationService.saveApplication(application);
         if(app != null) {
             return new ResponseEntity<>(app, HttpStatus.valueOf(201));

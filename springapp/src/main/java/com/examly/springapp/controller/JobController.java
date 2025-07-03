@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.model.Job;
+import com.examly.springapp.service.JobService;
 import com.examly.springapp.service.JobServiceImpl;
 
 @RestController
@@ -23,13 +24,13 @@ import com.examly.springapp.service.JobServiceImpl;
 public class JobController {
 
     @Autowired
-    JobServiceImpl jobServiceImpl;
+    JobService jobService;
 
     @PostMapping
     public ResponseEntity<Job> addJob(@RequestBody Job job) {
-        Job j = jobServiceImpl.createJob(job);
+        Job j = jobService.createJob(job);
         if(j != null) {
-            return new ResponseEntity<>(job, HttpStatus.valueOf(201));
+            return new ResponseEntity<>(j, HttpStatus.valueOf(201));
 
         }
         return new ResponseEntity<>(HttpStatus.valueOf(500));
@@ -38,7 +39,7 @@ public class JobController {
 
     @PutMapping("/{jobId}")
     public ResponseEntity<Job> updateJob(@RequestBody Job job, @PathVariable int jobId) {
-        Job j = jobServiceImpl.updateJob(job, jobId);
+        Job j = jobService.updateJob(job, jobId);
         if(j != null) {
             return new ResponseEntity<>(j, HttpStatus.valueOf(200));
         }
@@ -47,7 +48,7 @@ public class JobController {
 
     @GetMapping
     public ResponseEntity<List<Job>> getJobs() {
-        List<Job> jobs = jobServiceImpl.getJobs();
+        List<Job> jobs = jobService.getAllJobs();
         if(jobs != null) {
             return new ResponseEntity<>(jobs, HttpStatus.valueOf(200));
         }
@@ -56,7 +57,7 @@ public class JobController {
 
     @GetMapping("/{jobId}")
     public ResponseEntity<Optional<Job>> getJobById(@PathVariable int jobId) {
-        Optional<Job> job = jobServiceImpl.getJobById(jobId);
+        Optional<Job> job = jobService.getJobById(jobId);
         if(job.isPresent()) {
             return new ResponseEntity<>(job, HttpStatus.valueOf(200));
         }
@@ -65,7 +66,7 @@ public class JobController {
 
     @DeleteMapping("/{jobId}")
     public ResponseEntity<Boolean> deleteJobById(@PathVariable int jobId) {
-        boolean flag = jobServiceImpl.deleteJobById(jobId);
+        boolean flag = jobService.deleteJob(jobId);
 
         if(flag) {
             return new ResponseEntity<>(flag, HttpStatus.valueOf(200));

@@ -10,9 +10,17 @@ import com.examly.springapp.model.Application;
 import com.examly.springapp.repository.ApplicationRepo;
 @Service
 public class ApplicationServiceImpl implements ApplicationService {
-
+    
     @Autowired
     ApplicationRepo applicationRepo;
+    @Override
+    public Application saveApplication(Application application) {
+        Application app = applicationRepo.findById(application.getApplicationId()).orElse(null);
+        if(app != null) {
+            
+        }
+        return applicationRepo.save(application);
+    }
     @Override
     public List<Application> getAllApplications() {
         return applicationRepo.findAll();
@@ -23,10 +31,6 @@ public class ApplicationServiceImpl implements ApplicationService {
         return applicationRepo.findById(id).orElse(null);
     }
 
-    @Override
-    public Application saveApplication(Application application) {
-        return applicationRepo.save(application);
-    }
 
     @Override
     public Application upadteApplication(int id, Application application) {
