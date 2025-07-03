@@ -54,7 +54,7 @@ CREATE TABLE `application` (
 
 LOCK TABLES `application` WRITE;
 /*!40000 ALTER TABLE `application` DISABLE KEYS */;
-INSERT INTO `application` VALUES (5,'2000-06-06','opijjh','sredfgh','dxfg',2,1,NULL);
+INSERT INTO `application` VALUES (5,'2000-06-06','opijjh','sredfgh','dxfg',2,1,NULL),(6,'2000-06-06','sxdcf','udskh','dxfg',3,2,NULL);
 /*!40000 ALTER TABLE `application` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -103,7 +103,7 @@ CREATE TABLE `job` (
 
 LOCK TABLES `job` WRITE;
 /*!40000 ALTER TABLE `job` DISABLE KEYS */;
-INSERT INTO `job` VALUES (1,'Tech Corp','Develop and maintain software','New York','Software Developer'),(2,'Tech Corp','Develop and maintain software','New York','Software Developer'),(52,'Tech Corp','Develop and maintain software','New York','Software Developer'),(102,'Tech Corp','Develop and maintain software','New York','Software Developer'),(152,'Tech Corp','Develop and maintain software','New York','Software Developer'),(202,'Tech Corp','Develop and maintain software','New York','Software Developer'),(252,'Tech Corp','Develop and maintain software','New York','Software Developer'),(302,'Tech Corp','Develop and maintain software','New York','Software Developer'),(352,'Tech Corp','Develop and maintain software','New York','Software Developer'),(402,'wesd','oiuytre','cfdfghj','iuyf');
+INSERT INTO `job` VALUES (1,'Tech Corp','Develop and maintain software','New York','Software Developer'),(2,'Tech Corp','Develop and maintain software','New York','Software Developer'),(52,'Tech Corp','Develop and maintain software','New York','Software Developer'),(102,'Tech Corp','Develop and maintain software','New York','Software Developer'),(152,'Tech Corp','Develop and maintain software','New York','Software Developer'),(202,'Tech Corp','Develop and maintain software','New York','Software Developer'),(252,'Tech Corp','Develop and maintain software','New York','Software Developer'),(302,'Tech Corp','Develop and maintain software','New York','Software Developer'),(352,'Tech Corp','Develop and maintain software','New York','Software Developer'),(402,'wesd','oiuytre','cfdfghj','iuyf'),(452,'Tech Corp','Develop and maintain software','New York','Software Developer');
 /*!40000 ALTER TABLE `job` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -125,7 +125,7 @@ CREATE TABLE `job_seq` (
 
 LOCK TABLES `job_seq` WRITE;
 /*!40000 ALTER TABLE `job_seq` DISABLE KEYS */;
-INSERT INTO `job_seq` VALUES (501);
+INSERT INTO `job_seq` VALUES (551);
 /*!40000 ALTER TABLE `job_seq` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -163,4 +163,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-07-03 12:02:51
+-- Dump completed on 2025-07-03 12:26:14
