@@ -9,7 +9,7 @@ import com.examly.springapp.model.Application;
 @Service
 public interface ApplicationService {
 
-    List<Application> getAllApllications();
+    List<Application> getAllApplications();
 
     Application getApplicationById(int id);
 

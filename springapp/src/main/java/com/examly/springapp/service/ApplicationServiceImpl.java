@@ -14,7 +14,7 @@ public class ApplicationServiceImpl implements ApplicationService {
     @Autowired
     ApplicationRepo applicationRepo;
     @Override
-    public List<Application> getAllApllications() {
+    public List<Application> getAllApplications() {
         return applicationRepo.findAll();
     }
 
