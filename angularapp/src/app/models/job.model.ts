@@ -1,4 +1,4 @@
-export interface Job {
+export class Job {
     jobId? : number;
     title: string;
     description: string;
