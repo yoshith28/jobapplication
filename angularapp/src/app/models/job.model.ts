@@ -1,5 +1,5 @@
 export interface Job {
-    // jobId? : number;
+    jobId? : number;
     title: string;
     description: string;
     company : string;
