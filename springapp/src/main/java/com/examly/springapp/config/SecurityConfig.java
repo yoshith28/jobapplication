@@ -17,7 +17,7 @@ public class SecurityConfig {
         .requestMatchers("/**").permitAll()
         .anyRequest().permitAll())
         .formLogin(form->form.disable())
-        .httpBasic(httpBasic->)
+        .httpBasic(httpBasic->httpBasic.disable());
         return http.build();
         
     }
