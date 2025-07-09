@@ -21,7 +21,6 @@ export class AddJobComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-
   }
 
 }

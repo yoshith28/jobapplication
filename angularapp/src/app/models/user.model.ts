@@ -1,3 +1,5 @@
+import { error } from "console";
+
 export interface User {
     userId? : number;
     email: string;
@@ -6,3 +8,4 @@ export interface User {
     mobileNumber : string;
     userRole : string;
 }
+
