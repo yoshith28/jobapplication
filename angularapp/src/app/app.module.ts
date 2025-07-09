@@ -3,9 +3,10 @@ import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HomeComponent } from './components/error/home/home.component';
-import { ErrorComponent } from './components/error/error/error.component';
-import { AddJobComponent } from './components/error/add-job/add-job.component';
+import { HomeComponent } from './components/home/home.component';
+import { ErrorComponent } from './components/error/error.component';
+import { AddJobComponent } from './components/add-job/add-job.component';
+
 
 @NgModule({
   declarations: [

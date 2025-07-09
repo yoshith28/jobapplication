@@ -3,6 +3,11 @@
     padding: 20px;
     width: fit-content;
     text-align: center;
-    border-style: solid;
+    /* border-style: solid; */
     border-color: black;
+    box-shadow: 2px 2px 2px rgba(0.1,0.1,0.1,0.1);
+    max-width: 800px;
+}
+body {
+    background-color: #f4f4f4;
 }
