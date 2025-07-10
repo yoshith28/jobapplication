@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Job } from 'src/app/models/job.model';
 
 @Component({
   selector: 'app-view-application',
@@ -7,7 +8,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ViewApplicationComponent implements OnInit {
 
-  
+  jobs : Job[] = [{
+    jobId : 0,
+    title : '',
+    description : '',
+    company : '',
+    location : ''
+  }];
 
   constructor() { }
 
