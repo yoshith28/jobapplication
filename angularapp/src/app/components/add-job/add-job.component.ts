@@ -15,9 +15,9 @@ export class AddJobComponent implements OnInit {
     company : '',
     location : ''
   };
-  successMessage : string;
-  errorMessage : string;
-  isEditMode : boolean;
+  successMessage : string='';
+  errorMessage : string='';
+  isEditMode : boolean=false;
   constructor() { }
 
   ngOnInit(): void {
