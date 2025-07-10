@@ -6,6 +6,7 @@ import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
 import { ErrorComponent } from './components/error/error.component';
 import { AddJobComponent } from './components/add-job/add-job.component';
+import { FormsModule } from '@angular/forms';
 import { ViewApplicationComponent } from './components/view-application/view-application.component';
 import { JobListComponent } from './components/job-list/job-list.component';
 
@@ -21,7 +22,8 @@ import { JobListComponent } from './components/job-list/job-list.component';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
