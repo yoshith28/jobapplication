@@ -6,6 +6,7 @@ import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
 import { ErrorComponent } from './components/error/error.component';
 import { AddJobComponent } from './components/add-job/add-job.component';
+import { ViewApplicationComponent } from './components/view-application/view-application.component';
 
 
 @NgModule({
@@ -13,7 +14,8 @@ import { AddJobComponent } from './components/add-job/add-job.component';
     AppComponent,
     HomeComponent,
     ErrorComponent,
-    AddJobComponent
+    AddJobComponent,
+    ViewApplicationComponent
   ],
   imports: [
     BrowserModule,
