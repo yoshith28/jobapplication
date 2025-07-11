@@ -15,6 +15,7 @@ export class ViewApplicationComponent implements OnInit {
     company : '',
     location : ''
   }];
+  errorMessage : string = '';
 
   constructor() { }
 
