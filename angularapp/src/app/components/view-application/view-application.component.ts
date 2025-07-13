@@ -20,6 +20,11 @@ export class ViewApplicationComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    this.fetchJobs();
   }
+  fetchJobs() {
+    
+  }
+  
 
 }
