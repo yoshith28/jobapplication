@@ -22,4 +22,12 @@ export class JobListComponent implements OnInit {
 
   }
 
+  navigateToApplicationDeatils(jobId : number) {
+    this.router.navigate(['/',jobId]);
+  }
+
+  deleteJob(jobId : number) : void {
+    
+  }
+
 }
