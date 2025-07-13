@@ -23,9 +23,33 @@ export class ViewApplicationComponent implements OnInit {
   ngOnInit(): void {
     this.fetchJobs();
   }
-  fetchJobs() {
-    
-  }
+  fetchJobs() : void {
+    try {
+      this.jobs = [
+        {
+          jobId: 1,
+          title : 'Java developer',
+          description : 'Develop enterprise applications',
+          company : 'LtiMindtree',
+          location : 'Bhubaneshwar'
+        },
+        {
+          jobId: 2,
+          title : 'Python Dev',
+          description : 'Bui;d data pipelines',
+          company : 'LtiMindtree',
+          location : 'Bhubaneshwar'
+        }
+      ];
+
+    } 
+    catch(error) {
+        this.errorMessage = 'Failed to load jobs. Please try again later.';
+      }
+  } 
   
+  viewJobDetails(jobId : number) : void {
+    this.router.navigate(['/',jobId]);
+  }
 
 }

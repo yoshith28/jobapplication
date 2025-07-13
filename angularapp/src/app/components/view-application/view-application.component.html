@@ -1,1 +1,11 @@
-<p>view-application works!</p>
+<div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
+
+<div>
+    <h2>Jobs with Applications</h2>
+    <div *ngIf="jobs.length === 0" >No jobs available.</div>
+
+    <div *ngFor="let job of jobs" class="job" >
+        <a (click)="viewJobDetails(job.jobId)" style="cursor:pointer;" >{{job.title}}</a>
+        <p></p>
+    </div>
+</div>
