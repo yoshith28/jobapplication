@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { ViewApplicationComponent } from './components/view-application/view-application.component';
 import { JobListComponent } from './components/job-list/job-list.component';
 import { ApplicationDetailsComponent } from './components/application-details/application-details.component';
+import { MyApplicationComponent } from './components/my-application/my-application.component';
 
 
 @NgModule({
@@ -20,7 +21,8 @@ import { ApplicationDetailsComponent } from './components/application-details/ap
     AddJobComponent,
     ViewApplicationComponent,
     JobListComponent,
-    ApplicationDetailsComponent
+    ApplicationDetailsComponent,
+    MyApplicationComponent
   ],
   imports: [
     BrowserModule,

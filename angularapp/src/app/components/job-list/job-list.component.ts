@@ -27,7 +27,12 @@ export class JobListComponent implements OnInit {
   }
 
   deleteJob(jobId : number) : void {
-    
+
   }
+
+  updateJob(id : number) {
+    this.router.navigate(['/add-job',id]);
+  }
+  
 
 }
