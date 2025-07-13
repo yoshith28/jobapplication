@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Job } from 'src/app/models/job.model';
 
 @Component({
@@ -8,16 +9,17 @@ import { Job } from 'src/app/models/job.model';
 })
 export class JobListComponent implements OnInit {
 
-  jobs : Job[] = [{
-    jobId : 0,
-    title : '',
-    description : '',
-    company : '',
-    location : ''
-  }];
-  constructor() { }
+  jobs : Job[] = [];
+  errorMessage : string = '';
+  userRole : string = '';
+  constructor(private router : Router) { }
 
   ngOnInit(): void {
+    this.userRole = localStorage.getItem('userRole') || '';
+    this.loadJobs();
+  }
+  loadJobs(): void {
+
   }
 
 }
