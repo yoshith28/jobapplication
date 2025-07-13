@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Job } from 'src/app/models/job.model';
 
 @Component({
@@ -17,7 +18,7 @@ export class ViewApplicationComponent implements OnInit {
   }];
   errorMessage : string = '';
 
-  constructor() { }
+  constructor(private router : Router) { }
 
   ngOnInit(): void {
     this.fetchJobs();
