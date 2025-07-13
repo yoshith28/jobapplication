@@ -1,11 +1,14 @@
-<div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
+<div class="view-application-component" >  
+    <div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
 
-<div>
-    <h2>Jobs with Applications</h2>
-    <div *ngIf="jobs.length === 0" >No jobs available.</div>
+    <div class="jobs-with-applications" >
+        <h1>Jobs with Applications</h1>
+        <div *ngIf="jobs.length === 0" >No jobs available.</div>
 
-    <div *ngFor="let job of jobs" class="job" >
-        <a (click)="viewJobDetails(job.jobId)" style="cursor:pointer;" >{{job.title}}</a>
-        <p></p>
+        <div *ngFor="let job of jobs" class="job" >
+            <a (click)="viewJobDetails(job.jobId)" style="cursor:pointer;" >{{job.title}}</a>
+            <p>{{job.company}} - {{job.location}}</p>
+        </div>
     </div>
+
 </div>
