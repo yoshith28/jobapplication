@@ -10,11 +10,26 @@ import { Job } from 'src/app/models/job.model';
 export class ApplicationDetailsComponent implements OnInit {
 
   jobId : number= 0;
+  jobDetails : Job | null = null;
   errorMessage : string = '';
 
   constructor(private route : ActivatedRoute) { }
 
   ngOnInit(): void {
+    this.jobId = +this.route.snapshot.paramMap.get('jobId');
+    this.fetchJobById();
   }
+
+  fetchJobById() : void {
+    try {
+      this.jobDetails= {
+        
+      }
+    }
+    catch(error) {
+    
+    }
+  }
+  
 
 }
