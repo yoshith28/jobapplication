@@ -10,5 +10,10 @@
 }
 
 button {
-    margin-right: ;
+    margin-right: 10px;
+}
+
+button.delete {
+    background-color: red;
+    color: white;
 }

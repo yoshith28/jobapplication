@@ -1,5 +1,5 @@
 <div class="container" >
-    <h1>{{isEditMode?:'Edit Job' : 'Add Job'}}</h1>
+    <h1>{{isEditMode?'Edit Job' : 'Add Job'}}</h1>
     <form #jobForm="ngForm" (ngSubmit)="saveJob()" novalidate>
         <div class="form-group" >
             <label for="jobTitle">Job Title *</label>
