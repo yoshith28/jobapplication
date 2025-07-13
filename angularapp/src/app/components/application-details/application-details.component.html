@@ -11,7 +11,25 @@
         </div>
         <div class="applications" >
             <h3>Applications</h3>
-            <div *ngIf="jobDetails.applications.length === 0" >No applications available.</div>
+            <div *ngIf="jobDetails.applications.length === 0" >
+                No applications available.
+            </div>
+
+            <div *ngFor="let app of jobDetails.applications" class="application-card" >
+                <p><strong>Application ID:</strong>{{app.applicationId}}</p>
+                <p><strong>Status:</strong>
+                    <select [(ngModel)]="app.status" (change)="updateApplicationStatus(app.applicationId!, app.status!)" >
+                        <option value="Applied" >Applied</option>
+                        <option value="Interview Scheduled" >Interview Scheduled</option>
+                        <option value="Rejected" >Rejected</option>
+                        <option value="Hired" >Hired</option>
+                    </select>
+                </p>
+                <p><strong>Years of Experience:</strong>{{app.yearsOfExperience}}</p>
+                <p><strong>Skills:</strong>{{app.skills}}</p>
+                <p><strong>Application Date:</strong>{{app.applicationDate | date:'mediumDate'}}</p>
+                <p><strong>Location Preference:</strong>{{app.locationPreference}}</p>
+            </div>
         </div>
     </div>
 </div>
