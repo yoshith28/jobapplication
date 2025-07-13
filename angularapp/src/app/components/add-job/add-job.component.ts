@@ -24,12 +24,32 @@ export class AddJobComponent implements OnInit {
   ngOnInit(): void {
     const jobId = +this.route.snapshot.paramMap.get('jobId');
     if(jobId) {
-      this.loadJobDetails();
+      this.loadJobDetails(jobId);
     }
   }
 
-  loadJobDetails() {
+  loadJobDetails(jobId) : void {
+    
+  }
 
+  saveJob() : void {
+    if(this.isEditMode) {
+
+    }
+    else {
+
+    }
+
+  }
+
+  clearForm() : void {
+    this.job = {
+      jobId : 0,
+      title : '',
+      description : '',
+      company : '',
+      location : ''
+    };
   }
 
 }
