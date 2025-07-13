@@ -1,9 +1,9 @@
 <div class="container" >
-    <h1>Add Job</h1>
-    <form>
+    <h1>{{isEditMode?:'Edit Job' : 'Add Job'}}</h1>
+    <form #jobForm="ngForm" (ngSubmit)="saveJob()" novalidate>
         <div class="form-group" >
-            <label for="jobTitle">Job Title</label>
-            <input type="text" id="jobTitle" name="jobTitle" placeholder="Enter job title" required>
+            <label for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle" name="title" placeholder="Enter job title" [(ngModel)]="job.title" required>
         </div>
         <div class="form-group" >
             <label for="jobDescription">Job Description</label>
@@ -17,8 +17,5 @@
             <input type="text" id="location" name="location" placeholder="Enter job location" required>
         </div>
         <button type="submit">Add Job</button>
-
-        
-
     </form>
 </div>
