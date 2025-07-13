@@ -1,1 +1,17 @@
-<p>application-details works!</p>
+<div class="application-details" >
+    <h2>Job Application Details</h2>
+    <div *ngIf="errorMessage" class="error-message" >{{errorMessage}}</div>
+
+    <div *ngIf="jobDetails" >
+        <div class="job-info" >
+            <h3>{{jobDetails.job.title}}</h3>
+            <p><strong>Company:</strong>{{jobDetails.job.company}}</p>
+            <p><strong>Location:</strong>{{jobDetails.job.location}}</p>
+            <p><strong>Description:</strong>{{jobDetails.job.description}}</p>
+        </div>
+        <div class="applications" >
+            <h3>Applications</h3>
+            <div *ngIf="jobDetails.applications.length === 0" >No applications available.</div>
+        </div>
+    </div>
+</div>

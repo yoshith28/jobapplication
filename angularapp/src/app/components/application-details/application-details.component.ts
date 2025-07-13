@@ -66,7 +66,7 @@ export class ApplicationDetailsComponent implements OnInit {
       if(application) {
         application.status = newStatus;
         //replace with service call to update backend
-        console.log(`UPdated status for ${applicationId} to ${newStatus}`);
+        console.log(`Updated status for ${applicationId} to ${newStatus}`);
       }
       else {
         this.errorMessage = 'Application not found.';
