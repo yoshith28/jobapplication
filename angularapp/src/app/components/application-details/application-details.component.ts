@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Application } from 'src/app/models/application.model';
 import { Job } from 'src/app/models/job.model';
 
 @Component({
@@ -10,7 +11,19 @@ import { Job } from 'src/app/models/job.model';
 export class ApplicationDetailsComponent implements OnInit {
 
   jobId : number= 0;
-  jobDetails : Job | null = null;
+  jobDetails : {
+    job : Job;
+    applications : Application[];
+  } = {
+    job : {
+      jobId : 0,
+      title: '',
+      description : '',
+      company: '',
+      location : ''
+    },
+    applications:[]
+  };
   errorMessage : string = '';
 
   constructor(private route : ActivatedRoute) { }
@@ -22,14 +35,41 @@ export class ApplicationDetailsComponent implements OnInit {
 
   fetchJobById() : void {
     try {
-      this.jobDetails= {
-        
-      }
+      this.jobDetails = {
+        job: {
+          jobId: this.jobId,
+          title : 'Java Developer',
+          description : 'Java Knowledgable',
+          company : 'LtiMindtree',
+          location : 'Bhubaneshwar'
+        },
+        applications : [
+          {
+            applicationId: 1,
+            status: 'Interview Scheduled',
+            yearsOfExperience: 4,
+            skills: 'Java',
+            applicationDate: new Date('2025-01-01'),
+            locationPreference: 'Hyderabad'
+          }
+        ]
+      };
     }
     catch(error) {
-    
+    this.errorMessage = 'Failed to load job details. Please try agaib later.';
     }
   }
-  
 
+  updateApplicationsStatus(applicationId: number, newStatus: string) : void {
+    const application = this.jobDetails.applications.find(app => 
+      app.applicationId === applicationId);
+      if(application) {
+        application.status = newStatus;
+        //replace with service call to update backend
+        console.log(`UPdated status for ${applicationId} to ${newStatus}`);
+      }
+      else {
+        this.errorMessage = 'Application not found.';
+      }
+  }
 }
