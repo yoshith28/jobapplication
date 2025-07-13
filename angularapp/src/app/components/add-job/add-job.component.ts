@@ -18,7 +18,7 @@ export class AddJobComponent implements OnInit {
   successMessage : string='';
   errorMessage : string='';
   isEditMode : boolean=false;
-  constructor() { }
+  constructor(private route : ActivatedRoute) { }
 
   ngOnInit(): void {
   }
