@@ -30,34 +30,35 @@ export class ApplicationDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.jobId = +this.route.snapshot.paramMap.get('jobId');
-    this.fetchJobById();
+    this.fetchJobById(this.jobId);
   }
 
-  fetchJobById() : void {
-    try {
-      this.jobDetails = {
-        job: {
-          jobId: this.jobId,
-          title : 'Java Developer',
-          description : 'Java Knowledgable',
-          company : 'LtiMindtree',
-          location : 'Bhubaneshwar'
-        },
-        applications : [
-          {
-            applicationId: 1,
-            status: 'Interview Scheduled',
-            yearsOfExperience: 4,
-            skills: 'Java',
-            applicationDate: new Date('2025-01-01'),
-            locationPreference: 'Hyderabad'
-          }
-        ]
-      };
-    }
-    catch(error) {
-    this.errorMessage = 'Failed to load job details. Please try agaib later.';
-    }
+  fetchJobById(jobId) : void {
+    
+    // try {
+    //   this.jobDetails = {
+    //     job: {
+    //       jobId: this.jobId,
+    //       title : 'Java Developer',
+    //       description : 'Java Knowledgable',
+    //       company : 'LtiMindtree',
+    //       location : 'Bhubaneshwar'
+    //     },
+    //     applications : [
+    //       {
+    //         applicationId: 1,
+    //         status: 'Interview Scheduled',
+    //         yearsOfExperience: 4,
+    //         skills: 'Java',
+    //         applicationDate: new Date('2025-01-01'),
+    //         locationPreference: 'Hyderabad'
+    //       }
+    //     ]
+    //   };
+    // }
+    // catch(error) {
+    // this.errorMessage = 'Failed to load job details. Please try agaib later.';
+    // }
   }
 
   updateApplicationsStatus(applicationId: number, newStatus: string) : void {
