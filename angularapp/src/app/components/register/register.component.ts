@@ -8,7 +8,9 @@ import { Component, OnInit } from '@angular/core';
 export class RegisterComponent implements OnInit {
 
   constructor() { }
-
+  username : string= '';
+  password : string = '';
+  email : string = '';
   ngOnInit(): void {
   }
 
