@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 
 import com.examly.springapp.model.User;
 
-// import jakarta.jws.soap.SOAPBinding.Use;;
 
 @Repository
 public interface UserRepo extends JpaRepository<User, Integer> {

@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 public class GlobalException {
     @ExceptionHandler(AlreadyAppliedForJobException.class)
     public ResponseEntity<?> alreadyAppliedForJobException(AlreadyAppliedForJobException ex) {
-        return new ResponseEntity<>(HttpStatus.valueOf(409));
+        return new ResponseEntity<>(ex.getMessage(), HttpStatus.valueOf(409));
     }
 
 }

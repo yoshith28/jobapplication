@@ -29,7 +29,7 @@ public class ApplicationController {
         if(app != null) {
             return new ResponseEntity<>(app, HttpStatus.valueOf(201));
         }
-        throw new AlreadyAppliedForJobException();
+        throw new AlreadyAppliedForJobException("Already applied for this job");
     }
 
     @GetMapping

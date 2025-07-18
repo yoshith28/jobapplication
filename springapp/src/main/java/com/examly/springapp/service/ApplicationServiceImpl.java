@@ -6,18 +6,23 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.examly.springapp.exception.AlreadyAppliedForJobException;
 import com.examly.springapp.model.Application;
 import com.examly.springapp.repository.ApplicationRepo;
 @Service
 public class ApplicationServiceImpl implements ApplicationService {
     
     @Autowired
-    ApplicationRepo applicationRepo;
+    private ApplicationRepo applicationRepo;
     @Override
     public Application saveApplication(Application application) {
-        Application app = applicationRepo.findById(application.getApplicationId()).orElse(null);
-        if(app != null) {
-            return null;
+        // Application app = applicationRepo.findById(application.getApplicationId()).orElse(null);
+        // if(app != null) {
+        //     return null;
+        // }
+        List<Application> applications = applicationRepo.findByJob(application.getJob());
+        if(applications != null) {
+            throw new AlreadyAppliedForJobException("Already applied for this job");
         }
         return applicationRepo.save(application);
     }
@@ -42,7 +47,7 @@ public class ApplicationServiceImpl implements ApplicationService {
             app.setSkills(application.getSkills());
             app.setApplicationDate(application.getApplicationDate());
             app.setLocationPreference(application.getLocationPreference());
-            app.setJob(application.getJob());
+            // app.setJob(application.getJob());
             return applicationRepo.save(app);
         }
         return null;
