@@ -47,7 +47,7 @@ export class AddJobComponent implements OnInit {
       this.jobService.updateJob(this.job.jobId,this.job).subscribe({
         next: () => {
           this.successMessage = 'Job updated successfully';
-          this.router.navigate(['/jobs']);
+          this.router.navigate(['/job-list']);
         },
         error: () => this.errorMessage = 'Failed to update job'
       });

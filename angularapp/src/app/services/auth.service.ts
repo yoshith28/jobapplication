@@ -8,7 +8,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  baseUrl: string = 'https://8080-dcdaebcc328808007cdfbcccefone.project.examly.io/api/user';
+  baseUrl: string = 'https://8080-aeecdbdbcb329136753cdfbcccefone.project.examly.io/api/user';
 
   private authStatus = new BehaviorSubject<boolean>(this.hasToken());
   private userRoleSubject = new BehaviorSubject<string | null>(localStorage.getItem('userRole'));

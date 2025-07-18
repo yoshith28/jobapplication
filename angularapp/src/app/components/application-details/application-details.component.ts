@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Application } from 'src/app/models/application.model';
-import { Job } from 'src/app/models/job.model';
+// import { Application } from 'src/app/models/application.model';
+// import { Job } from 'src/app/models/job.model';
 import { JobService } from 'src/app/services/job.service';
 
 @Component({

@@ -15,7 +15,7 @@ export class JobService {
   //  baseUrl="https://ide-aeecdbdbcb329136753cdfbcccefone.project.examly.io:8080/api"
 
    
-   baseUrl = "http://8081-aeecdbdbcb329136753cdfbcccefone.project.examly.io/api/jobs";  
+   baseUrl = "http://localhost:8080/api/jobs";  
 
   constructor(private http: HttpClient) { }
 
