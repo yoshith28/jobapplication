@@ -1,38 +1,87 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Job } from 'src/app/models/job.model';
+import { JobService } from 'src/app/services/job.service';
+// import { Job } from 'src/app/models/job.model';
 
 @Component({
   selector: 'app-job-list',
   templateUrl: './job-list.component.html',
   styleUrls: ['./job-list.component.css']
 })
+
+
 export class JobListComponent implements OnInit {
 
-  jobs : Job[] = [];
-  errorMessage : string = '';
-  userRole : string = '';
-  constructor(private router : Router) { }
+  jobs: any[] = [];
+  errorMessage: string = '';
+
+  constructor(private router: Router,private jobService:JobService) { }
 
   ngOnInit(): void {
-    this.userRole = localStorage.getItem('userRole') || '';
     this.loadJobs();
   }
+
   loadJobs(): void {
-
+    try {
+      // Use service later; for now mock data
+      this.jobService.getAllJobs().subscribe((data)=>{
+        this.jobs=data;
+        console.log(data);
+      });
+      
+    } catch (error) {
+      this.errorMessage = 'Failed to load jobs.';
+    }
   }
 
-  navigateToApplicationDeatils(jobId : number) {
-    this.router.navigate(['/',jobId]);
+  updateJob(id: number): void {
+    this.router.navigate(['/add-job', id]); // Navigates with job ID as param
   }
 
-  deleteJob(jobId : number) : void {
-
+  deleteJob(id: number): void {
+    // You’ll replace this with JobService.deleteJob(id) later
+    // this.jobs = this.jobs.filter(job => job.id !== id);
+    this.jobService.deleteJob(id).subscribe(()=>{
+      console.log("*****************************************")
+      this.loadJobs();
+    });
+    
+    console.log(`Job with ID ${id} deleted.`);
   }
 
-  updateJob(id : number) {
-    this.router.navigate(['/add-job',id]);
+  viewJobApplications(id: number): void {
+    this.router.navigate(['/application-details', id]);
   }
+}
+
+
+
+// export class JobListComponent implements OnInit {
+
+//   jobs : Job[] = [];
+//   errorMessage : string = '';
+//   userRole : string = '';
+//   constructor(private router : Router) { }
+
+//   ngOnInit(): void {
+//     this.userRole = localStorage.getItem('userRole') || '';
+//     this.loadJobs();
+//   }
+//   loadJobs(): void {
+
+//   }
+
+//   navigateToApplicationDeatils(jobId : number) {
+//     this.router.navigate(['/',jobId]);
+//   }
+
+//   deleteJob(jobId : number) : void {
+
+//   }
+
+//   updateJob(id : number) {
+//     this.router.navigate(['/add-job',id]);
+//   }
   
 
-}
+// }

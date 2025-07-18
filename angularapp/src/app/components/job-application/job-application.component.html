@@ -1,0 +1,30 @@
+
+<div class="application-form">
+    <h2>Apply for Job #{{jobId}}</h2>
+
+    <form (ngSubmit)="submitApplication()" #form="ngForm">
+        <label>Name:</label>
+        <input type="text" [(ngModel)]="application.name" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" [(ngModel)]="application.email" name="email" required>
+
+        <label>Mobile:</label>
+        <input type="tel" [(ngModel)]="application.mobile" name="mobile" required>
+
+        <label>Experience:</label>
+        <input type="text" [(ngModel)]="application.experience" name="experience" required>
+
+        <label>Skills:</label>
+        <input type="text" [(ngModel)]="application.skills" name="skills" required>
+
+        <button type="submit" [disabled]="form.invalid">Submit</button>
+
+        <p class="success" *ngIf="successMessage">{{successMessage}}</p>
+        <p class="error" *ngIf="errormessage">{{errormessage}}</p>
+
+
+    </form>
+
+</div>
+

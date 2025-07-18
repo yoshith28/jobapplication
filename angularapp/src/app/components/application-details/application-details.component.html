@@ -1,4 +1,51 @@
-<div class="application-details" >
+
+
+
+<div class="job-details">
+    <h2>Job Details</h2>
+    <p><strong>Title:</strong> {{ jobDetails.title }}</p>
+    <p><strong>Company:</strong> {{ jobDetails.company }}</p>
+    <p><strong>Location:</strong> {{ jobDetails.location }}</p>
+    <p><strong>Description:</strong> {{ jobDetails.description }}</p>
+
+    <h3>Applications</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Experience</th>
+                <th>Skills</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let app of jobDetails.applications">
+                <td>{{ app.name }}</td>
+                <td>{{ app.email }}</td>
+                <td>{{ app.mobile }}</td>
+                <td>{{ app.experience }} years</td>
+                <td>{{ app.skills }}</td>
+                <td>{{ app.status }}</td>
+                <td>
+                    <select (change)="updateApplicationStatus(app.id, $event.target.value)">
+                        <option value="Applied">Applied</option>
+                        <option value="Interviewing">Ready for Interview</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+<!-- <div class="application-details" >
     <h2>Job Application Details</h2>
     <div *ngIf="errorMessage" class="error-message" >{{errorMessage}}</div>
 
@@ -32,4 +79,6 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
+
+

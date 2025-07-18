@@ -13,6 +13,8 @@ import { ApplicationDetailsComponent } from './components/application-details/ap
 import { MyApplicationComponent } from './components/my-application/my-application.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
+import { JobApplicationComponent } from './components/job-application/job-application.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
 
 
 @NgModule({
@@ -26,7 +28,9 @@ import { RegisterComponent } from './components/register/register.component';
     ApplicationDetailsComponent,
     MyApplicationComponent,
     LoginComponent,
-    RegisterComponent
+    RegisterComponent,
+    JobApplicationComponent,
+    NavbarComponent
   ],
   imports: [
     BrowserModule,

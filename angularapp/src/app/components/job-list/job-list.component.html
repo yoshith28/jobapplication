@@ -1,4 +1,24 @@
-<div class="job-list" >
+
+<div class="job-list-container">
+    <h2>Job List</h2>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    <div *ngIf="jobs.length === 0 && !errorMessage">
+        <p>No jobs available.</p>
+    </div>
+
+    <div *ngFor="let job of jobs" class="job-card">
+        <h3>{{ job.title }}</h3>
+        <p><strong>Company:</strong> {{ job.company }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+
+        <button (click)="updateJob(job.jobId)" class="update-btn">Update</button>
+        <button (click)="deleteJob(job.jobId)" class="delete-btn">Delete</button>
+        <button (click)="viewJobApplications(job.jobId)" class="view-btn">View Applications</button>
+    </div>
+</div>	
+
+<!-- <div class="job-list" >
     <h2>Job List</h2>
     
     <div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
@@ -14,4 +34,4 @@
         <button *ngIf="userRole === 'Admin'" class="delete" (click)="deleteJob(job.jobId)" >Delete</button>
         <button *ngIf="userRole !== 'Admin'" (click)="navigateToApplicationDetails(job.jobId)" >Apply</button>
     </div>
-</div>
+</div> -->
