@@ -1,5 +1,7 @@
 package com.examly.springapp.service;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.User;
@@ -8,6 +10,6 @@ import com.examly.springapp.model.User;
 public interface UserService {
     User registerUser(User user);
 
-    User loginUser(User user);
+    Optional<User> loginUser(User user);
 
 }

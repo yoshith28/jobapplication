@@ -24,7 +24,7 @@ import com.examly.springapp.service.JobServiceImpl;
 public class JobController {
 
     @Autowired
-    JobService jobService;
+    private JobService jobService;
 
     @PostMapping
     public ResponseEntity<Job> addJob(@RequestBody Job job) {
@@ -49,7 +49,7 @@ public class JobController {
     @GetMapping
     public ResponseEntity<List<Job>> getJobs() {
         List<Job> jobs = jobService.getAllJobs();
-        if(jobs != null) {
+        if(!jobs.isEmpty()) {
             return new ResponseEntity<>(jobs, HttpStatus.valueOf(200));
         }
         return new ResponseEntity<>(HttpStatus.valueOf(500));

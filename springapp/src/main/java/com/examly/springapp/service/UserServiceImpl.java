@@ -1,5 +1,7 @@
 package com.examly.springapp.service;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.User;
@@ -14,7 +16,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User loginUser(User user) {
+    public Optional<User> loginUser(User user) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'loginUser'");
     }

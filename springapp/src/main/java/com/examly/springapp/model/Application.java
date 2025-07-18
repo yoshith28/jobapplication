@@ -26,7 +26,7 @@ public class Application {
     @ManyToOne
     @JsonBackReference
     @JoinColumn(name = "job_id", nullable = false)
-    Job job;
+    private Job job;
 
     @ManyToOne
     private User user;
