@@ -1,6 +1,6 @@
+
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Job } from 'src/app/models/job.model';
 
 @Component({
   selector: 'app-view-application',
@@ -9,47 +9,86 @@ import { Job } from 'src/app/models/job.model';
 })
 export class ViewApplicationComponent implements OnInit {
 
-  jobs : Job[] = [{
-    jobId : 0,
-    title : '',
-    description : '',
-    company : '',
-    location : ''
-  }];
-  errorMessage : string = '';
+  jobs = [
+    { id: 1, title: 'Java Developer', company: 'TechCorp', location: 'Delhi' },
+    { id: 2, title: 'Frontend Developer', company: 'CodeLabs', location: 'Bangalore' },
+  ];
 
-  constructor(private router : Router) { }
+  errorMessage: string = '';
+
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
     this.fetchJobs();
   }
-  fetchJobs() : void {
-    try {
-      this.jobs = [
-        {
-          jobId: 1,
-          title : 'Java developer',
-          description : 'Develop enterprise applications',
-          company : 'LtiMindtree',
-          location : 'Bhubaneshwar'
-        },
-        {
-          jobId: 2,
-          title : 'Python Dev',
-          description : 'Bui;d data pipelines',
-          company : 'LtiMindtree',
-          location : 'Bhubaneshwar'
-        }
-      ];
 
-    } 
-    catch(error) {
-        this.errorMessage = 'Failed to load jobs. Please try again later.';
-      }
-  } 
-  
-  viewJobDetails(jobId : number) : void {
-    this.router.navigate(['/',jobId]);
+  fetchJobs(): void {
+    try {
+      // Here, mock data is used; later replace with JobService call
+    } catch (err) {
+      this.errorMessage = 'Failed to load jobs.';
+    }
   }
 
+  viewJobDetails(jobId: number): void {
+    this.router.navigate(['/application-details', jobId]);
+  }
 }
+
+
+
+// import { Component, OnInit } from '@angular/core';
+// import { Router } from '@angular/router';
+// import { Job } from 'src/app/models/job.model';
+
+// @Component({
+//   selector: 'app-view-application',
+//   templateUrl: './view-application.component.html',
+//   styleUrls: ['./view-application.component.css']
+// })
+// export class ViewApplicationComponent implements OnInit {
+
+//   jobs : Job[] = [{
+//     jobId : 0,
+//     title : '',
+//     description : '',
+//     company : '',
+//     location : ''
+//   }];
+//   errorMessage : string = '';
+
+//   constructor(private router : Router) { }
+
+//   ngOnInit(): void {
+//     this.fetchJobs();
+//   }
+//   fetchJobs() : void {
+//     try {
+//       this.jobs = [
+//         {
+//           jobId: 1,
+//           title : 'Java developer',
+//           description : 'Develop enterprise applications',
+//           company : 'LtiMindtree',
+//           location : 'Bhubaneshwar'
+//         },
+//         {
+//           jobId: 2,
+//           title : 'Python Dev',
+//           description : 'Bui;d data pipelines',
+//           company : 'LtiMindtree',
+//           location : 'Bhubaneshwar'
+//         }
+//       ];
+
+//     } 
+//     catch(error) {
+//         this.errorMessage = 'Failed to load jobs. Please try again later.';
+//       }
+//   } 
+  
+//   viewJobDetails(jobId : number) : void {
+//     this.router.navigate(['/',jobId]);
+//   }
+
+// }

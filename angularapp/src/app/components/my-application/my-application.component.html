@@ -1,4 +1,23 @@
-<div class="application-list" >
+
+<div class="application-history-container">
+    <h2>My Job Applications</h2>
+  
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  
+    <div *ngIf="jobs.length === 0 && !errorMessage">
+      <p>No job applications found.</p>
+    </div>
+  
+    <div *ngFor="let job of jobs" class="job-card">
+      <h3>{{ job.title }}</h3>
+      <p><strong>Company:</strong> {{ job.company }}</p>
+      <p><strong>Location:</strong> {{ job.location }}</p>
+      <p><strong>Status:</strong> {{ job.status }}</p>
+    </div>
+  </div>
+  
+
+<!-- <div class="application-list" >
     <h2>My Applications</h2>
 
     <div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
@@ -10,4 +29,4 @@
         <p><strong>Location:</strong> {{job.location}}</p>
         <p><strong>Status:</strong> {{job.status}}</p>
     </div>
-</div>
+</div> -->
