@@ -3,6 +3,7 @@ package com.examly.springapp.service;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.User;
@@ -15,18 +16,18 @@ public class UserServiceImpl implements UserService {
     private UserRepo userRepo;
 
     @Autowired
-    private Pass
+    private PasswordEncoder PasswordEncoder;
 
     @Override
     public User registerUser(User user) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'registerUser'");
+        String password = PasswordEncoder.encode(user.getPassword());
+        user.setPassword(password);
+        return userRepo.save(user);
     }
 
     @Override
     public Optional<User> loginUser(User user) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loginUser'");
+        return userRepo.findByUsername(user.getUsername());
     }
 
 }
