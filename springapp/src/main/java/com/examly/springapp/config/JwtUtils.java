@@ -13,7 +13,7 @@ public class JwtUtils {
 
     private final String jwtSecret = "SECRET_KEY";
     private final int jwtExpirationMs = 86400000;
-
+    @SuppressWarnings("deprecation")
     public String generateToken(UserDetails userDetails){
         return Jwts.builder()
             .setSubject(userDetails.getUsername())
