@@ -16,6 +16,10 @@ export class RegisterComponent implements OnInit {
   successMessage = '';
   errorMessage = '';
   showModal = false;
+  username = '';
+  password = '';
+  email = '';
+  
 
   constructor(private authService: AuthService, private router: Router) { }
 
@@ -35,6 +39,7 @@ export class RegisterComponent implements OnInit {
       next: () => {
         this.successMessage = "Registration successful!";
         this.showModal = true;
+        form.resetForm();
       },
       error: err => {
         this.errorMessage = err.error.message || "Registration failed.";
