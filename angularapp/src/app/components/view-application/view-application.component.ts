@@ -1,6 +1,7 @@
 
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { JobService } from 'src/app/services/job.service';
 
 @Component({
   selector: 'app-view-application',
@@ -16,7 +17,7 @@ export class ViewApplicationComponent implements OnInit {
 
   errorMessage: string = '';
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private service : JobService) { }
 
   ngOnInit(): void {
     this.fetchJobs();
@@ -24,6 +25,10 @@ export class ViewApplicationComponent implements OnInit {
 
   fetchJobs(): void {
     try {
+      this.service.getAllJobs().subscribe((res)=>{
+        this.jobs = res;
+      });
+
       // Here, mock data is used; later replace with JobService call
     } catch (err) {
       this.errorMessage = 'Failed to load jobs.';
