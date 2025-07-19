@@ -32,7 +32,7 @@ export class LoginComponent implements OnInit {
   
     this.authService.login(loginPayload).subscribe({
       next: (res) => {
-        
+
         console.log(res);
         localStorage.setItem('token', res.token);
         localStorage.setItem('userRole', res.role);

@@ -1,6 +1,7 @@
 
 import { Component, Inject, Injectable, OnInit, Optional } from '@angular/core';
 import { Router } from '@angular/router';
+import { JobService } from 'src/app/services/job.service';
 
 @Component({
   selector: 'app-my-application',
@@ -13,7 +14,7 @@ export class MyApplicationComponent implements OnInit {
   errorMessage: string = '';
   currentUserId: number | null = null;
 
-  constructor(@Optional() @Inject(Router) private router: Router | null) { }
+  constructor(@Optional() @Inject(Router) private router: Router | null, private service : JobService) { }
 
   ngOnInit(): void {
     const userId = localStorage.getItem('userId');
@@ -27,22 +28,26 @@ export class MyApplicationComponent implements OnInit {
 
   fetchJobsByUserId(userId: number): void {
     try {
+
+      this.service.getJobsByUserId(+localStorage.getItem('userId'));
+
       // Replace with JobService API call later
       // Example mock data:
-      this.jobs = [
-        {
-          title: 'Backend Developer',
-          company: 'Infosys',
-          location: 'Pune',
-          status: 'Interviewing'
-        },
-        {
-          title: 'Frontend Engineer',
-          company: 'Wipro',
-          location: 'Hyderabad',
-          status: 'Applied'
-        }
-      ];
+      // this.jobs = [
+      //   {
+      //     title: 'Backend Developer',
+      //     company: 'Infosys',
+      //     location: 'Pune',
+      //     status: 'Interviewing'
+      //   },
+      //   {
+      //     title: 'Frontend Engineer',
+      //     company: 'Wipro',
+      //     location: 'Hyderabad',
+      //     status: 'Applied'
+      //   }
+      // ];
+
     } catch (error) {
       this.errorMessage = 'Failed to load application history.';
     }
