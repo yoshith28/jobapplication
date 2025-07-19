@@ -23,6 +23,7 @@ export class ApplicationDetailsComponent implements OnInit {
     location: 'Delhi',
     applications: [
       {
+        
         id: 1,
         name: 'Ravi',
         email: 'ravi@gmail.com',
