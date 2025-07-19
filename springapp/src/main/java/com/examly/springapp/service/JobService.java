@@ -1,24 +1,47 @@
+
 package com.examly.springapp.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import com.examly.springapp.model.Job;
 
 public interface JobService {
-    
-    Job updateJob(Job job, int jobId);
+    public Job createJob(Job job);
 
-    Job createJob(Job job);
+    public Job updateJob(Job job, int jobId);
 
-    Optional<Job> getJobById(int id);
+    public List<Job> getAllJobs();
 
-    List<Job> getAllJobs();
+    public Job getJobById(int jobId);
 
-    boolean deleteJob(int id);
+    public boolean deleteJob(int jobId);
 
-    List<Job> getJobsByUserId(Long userId);
-
-
-
+    public List<Job> getJobByUserId(long userId);
 }
+
+
+
+// package com.examly.springapp.service;
+
+// import java.util.List;
+// import java.util.Optional;
+
+// import com.examly.springapp.model.Job;
+
+// public interface JobService {
+    
+//     Job updateJob(Job job, int jobId);
+
+//     Job createJob(Job job);
+
+//     Optional<Job> getJobById(int id);
+
+//     List<Job> getAllJobs();
+
+//     boolean deleteJob(int id);
+
+//     List<Job> getJobsByUserId(Long userId);
+
+
+
+// }
