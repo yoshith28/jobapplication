@@ -68,7 +68,6 @@ public class Application {
         this.locationPreference = locationPreference;
     }
    
-    
     public Application(int applicationId, String status, int yearsOfExperience, String skills, Date applicationDate,
             String locationPreference, Job job, User user) {
         this.applicationId = applicationId;
@@ -83,18 +82,17 @@ public class Application {
     public Application() {
     }
 
-    
-    @Override
-    public String toString() {
-        return "Application [applicationId=" + applicationId + ", status=" + status + ", yearsOfExperience="
-                + yearsOfExperience + ", skills=" + skills + ", applicationDate=" + applicationDate
-                + ", locationPreference=" + locationPreference + ", job=" + job + "]";
-    }
     public Job getJob() {
         return job;
     }
     public void setJob(Job job) {
         this.job = job;
+    }
+    public User getUser() {
+        return user;
+    }
+    public void setUser(User user) {
+        this.user = user;
     }
 
     
