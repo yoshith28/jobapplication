@@ -15,25 +15,26 @@ export class ApplicationDetailsComponent implements OnInit {
 
   jobId: number=0;
   errorMessage = '';
-  jobDetails: any = {
-    id: 0,
-    title: 'Java Developer',
-    description: 'Responsible for backend development',
-    company: 'TechCorp',
-    location: 'Delhi',
-    applications: [
-      {
+  jobDetails: any;
+  //  = {
+  //   id: 0,
+  //   title: 'Java Developer',
+  //   description: 'Responsible for backend development',
+  //   company: 'TechCorp',
+  //   location: 'Delhi',
+  //   applications: [
+  //     {
         
-        id: 1,
-        name: 'Ravi',
-        email: 'ravi@gmail.com',
-        mobile: '9876543210',
-        experience: 2,
-        skills: 'Java, Spring Boot',
-        status: 'Applied'
-      }
-    ]
-  };
+  //       id: 1,
+  //       name: 'Ravi',
+  //       email: 'ravi@gmail.com',
+  //       mobile: '9876543210',
+  //       experience: 2,
+  //       skills: 'Java, Spring Boot',
+  //       status: 'Applied'
+  //     }
+  //   ]
+  // };
 
   constructor(private route: ActivatedRoute,private jobService:JobService) { }
 

@@ -1,4 +1,52 @@
 
+<div class="job-details" *ngIf="jobDetails">
+    <h2>Job Details</h2>
+    <p><strong>Title:</strong> {{ jobDetails.title }}</p>
+    <p><strong>Company:</strong> {{ jobDetails.company }}</p>
+    <p><strong>Location:</strong> {{ jobDetails.location }}</p>
+    <p><strong>Description:</strong> {{ jobDetails.description }}</p>
+  
+    <h3>Applications</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Experience</th>
+          <th>Skills</th>
+          <th>Application Date</th>
+          <th>Location Preference</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let app of jobDetails.applications">
+          <td>{{ app.name }}</td>
+          <td>{{ app.email }}</td>
+          <td>{{ app.mobile }}</td>
+          <td>{{ app.yearsOfExperience }} years</td>
+          <td>{{ app.skills }}</td>
+          <td>{{ app.applicationDate | date: 'MMM d, y' }}</td>
+          <td>{{ app.locationPreference }}</td>
+          <td>{{ app.status }}</td>
+          <td>
+            <select [value]="app.status" (change)="updateApplicationStatus(app.applicationId, $event.target.value)">
+              <option value="Applied">Applied</option>
+              <option value="Interviewing">Interview Scheduled</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Hired">Hired</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+
+
+<!-- 
 
 
 <div class="job-details">
@@ -41,7 +89,7 @@
     </table>
 </div>
 
-
+ -->
 
 
 
