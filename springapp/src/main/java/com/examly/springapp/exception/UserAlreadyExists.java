@@ -1,7 +1,7 @@
 package com.examly.springapp.exception;
 
 public class UserAlreadyExists extends RuntimeException {
-    UserAlreadyExists(String msg) {
+    public UserAlreadyExists(String msg) {
         super(msg);
     }
 
