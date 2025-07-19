@@ -11,7 +11,9 @@ import io.jsonwebtoken.SignatureAlgorithm;
 @Component
 public class JwtUtils {
 
-    private final String jwtSecret = "SECRET_KEY";
+    public static final String jwtSecret ="secretsfhsfjhdkjngdfjkgfgjdlkfjsdkfjsd";
+	public static final String JWT_HEADER = "Authorization";
+    //private final String jwtSecret = "SECRET_KEY";
     private final int jwtExpirationMs = 86400000;
     @SuppressWarnings("deprecation")
     public String generateToken(UserDetails userDetails){

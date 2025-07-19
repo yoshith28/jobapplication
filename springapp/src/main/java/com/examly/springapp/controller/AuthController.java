@@ -38,12 +38,13 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody User user) {
-        System.out.println(user);
         try {
             authenticationManager
-                    .authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+            .authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
             UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUsername());
+            System.out.println(userDetails.getUsername()+" "+userDetails.getPassword());
             String token = jwtUtils.generateToken(userDetails);
+            System.out.println(token);
             Optional<User> userData = userService.loginUser(user);
             if (userData.isPresent()) {
                 User u = userData.get();
