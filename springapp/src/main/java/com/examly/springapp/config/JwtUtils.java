@@ -30,7 +30,7 @@ public class JwtUtils {
     }
 
     public String extractUsername(String token){
-        return Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token).getBody().getSubject();
+        return Jwts.parser().setSigningKey(key).parseClaimsJws(token).getBody().getSubject();
     }
 
     public boolean validateToken(String token,UserDetails userDetails){
@@ -39,7 +39,7 @@ public class JwtUtils {
     }
 
     public boolean isTokenExpired(String token){
-        Date expiration = Jwts.parser().setSigningKey(jwtSecret).parseClaimsJws(token).getBody().getExpiration();
+        Date expiration = Jwts.parser().setSigningKey(key).parseClaimsJws(token).getBody().getExpiration();
         return expiration.before(new Date());
     }
 }

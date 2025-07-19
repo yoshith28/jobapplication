@@ -14,7 +14,7 @@ import { RegisterComponent } from './components/register/register.component';
 const routes: Routes = [
   {path:'', component:HomeComponent},
   {path:'job-list', component:JobListComponent},
-  {path:'add-job',component:AddJobComponent,canActivate:[AuthGuard]},
+  {path:'add-job',component:AddJobComponent},
   {path:'view-all-application', component:ViewApplicationComponent},
   {path:'login', component:LoginComponent},
   {path:'my-application', component:MyApplicationComponent},
