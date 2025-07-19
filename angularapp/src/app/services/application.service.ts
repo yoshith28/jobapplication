@@ -10,7 +10,7 @@ import { catchError } from 'rxjs/operators';
 })
 export class ApplicationService {
 
-  public baseUrl = 'http://localhost:8080/api/applications';
+  public baseUrl = 'https://8080-aeecdbdbcb329136753cdfbcccefone.project.examly.io/api/application';  //'http://localhost:8080/api/applications';
 
   constructor(private http: HttpClient) { }
 
