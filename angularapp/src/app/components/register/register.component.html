@@ -1,8 +1,8 @@
 
 <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
     <label for="username">Username:</label>
-    <input type="text" id="username" name="username" [(ngModel)]="user.username" required #username="ngModel" />
-    <div class="error-message"> Username is required
+    <input type="text" id="username" name="username" [(ngModel)]="user.username" required #username="ngModel" ngModel/>
+    <div class="error-message" *ngIf="!registerForm.value.username">Username is required
       Password is required</div><br><br>
   
     <label for="email">Email:</label>
