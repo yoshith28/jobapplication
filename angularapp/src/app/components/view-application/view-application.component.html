@@ -1,4 +1,43 @@
 
+<div class="application-list">
+    <h2>Job Applications</h2>
+  
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  
+    <!-- Applications Table -->
+    <table *ngIf="jobs.length > 0; else noApplications">
+      <thead>
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Location</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let job of jobs">
+          <td>{{ job.title }}</td>
+          <td>{{ job.company }}</td>
+          <td>{{ job.location }}</td>
+          <td>
+            <button (click)="viewJobDetails(job.id)">View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- No Applications Template -->
+    <ng-template #noApplications>
+      <p>No job applications found.</p>
+    </ng-template>
+  </div>
+  
+
+
+<!-- 
 <div class="job-list">
     <h2>All Job Postings</h2>
     <div *ngIf="errorMessage">{{ errorMessage }}</div>
@@ -24,7 +63,7 @@
         <p>No job postings available.</p>
     </ng-template>
 </div>
-
+ -->
 
 
 
