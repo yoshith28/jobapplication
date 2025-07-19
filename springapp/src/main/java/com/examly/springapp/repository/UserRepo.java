@@ -28,8 +28,8 @@ import com.examly.springapp.model.User;
 @Repository
 public interface UserRepo extends JpaRepository<User,Long>{
     
-    @Query("select user from User user where user.username=?1")
-    User findByUserName(String username);
+    // @Query("select user from User user where user.username=?1")
+    User findByUsername(String username);
 
 }
 
