@@ -29,7 +29,7 @@ export class MyApplicationComponent implements OnInit {
   fetchJobsByUserId(userId: number): void {
     try {
 
-      this.service.getJobsByUserId(+localStorage.getItem('userId')).subscribe((result)=>{
+      this.service.getJobsByUserId(userId).subscribe((result)=>{
         this.jobs = result;
       });
 

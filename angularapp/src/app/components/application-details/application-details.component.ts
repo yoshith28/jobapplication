@@ -13,7 +13,7 @@ import { JobService } from 'src/app/services/job.service';
 
 export class ApplicationDetailsComponent implements OnInit {
 
-  jobId!: number;
+  jobId: number=0;
   errorMessage = '';
   jobDetails: any = {
     id: 0,
