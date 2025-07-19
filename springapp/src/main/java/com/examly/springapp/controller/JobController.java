@@ -74,4 +74,12 @@ public class JobController {
         return new ResponseEntity<>(HttpStatus.valueOf(500));
     }
 
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Job>> getJobsByUserId(@PathVariable Long userId) {
+        List<Job> jobs = jobService.getJobsByUserId(userId);
+        return ResponseEntity.ok(jobs);
+    }
+
+
+
 }

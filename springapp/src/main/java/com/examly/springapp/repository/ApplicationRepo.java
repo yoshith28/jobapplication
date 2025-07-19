@@ -12,4 +12,7 @@ import com.examly.springapp.model.Job;
 public interface ApplicationRepo extends JpaRepository<Application, Integer> {
     List<Application> findByJob(Job job);
 
+    List<Application> findByUser_UserId(Long userId);
+
+
 }

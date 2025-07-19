@@ -17,6 +17,8 @@ public interface JobService {
 
     boolean deleteJob(int id);
 
+    List<Job> getJobsByUserId(Long userId);
+
 
 
 }

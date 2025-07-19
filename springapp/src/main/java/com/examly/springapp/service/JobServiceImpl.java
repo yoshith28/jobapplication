@@ -2,18 +2,23 @@ package com.examly.springapp.service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.examly.springapp.model.Job;
 import com.examly.springapp.repository.JobRepository;
+import com.examly.springapp.repository.ApplicationRepo;
+import com.examly.springapp.model.Application;
 
 @Service
 public class JobServiceImpl implements JobService {
 
     @Autowired
     JobRepository jobRepository;
+    @Autowired
+    ApplicationRepo applicationRepo;
     @Override
     public Job createJob(Job job) {
         
@@ -62,5 +67,13 @@ public class JobServiceImpl implements JobService {
     }
 
     
+public List<Job> getJobsByUserId(Long userId) {
+        List<Application> applications = applicationRepo.findByUser_UserId(userId);
+        return applications.stream()
+                           .map(Application::getJob)
+                           .distinct()
+                           .collect(Collectors.toList());
+    }
+
 
 }

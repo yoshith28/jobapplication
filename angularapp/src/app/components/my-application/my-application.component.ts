@@ -29,7 +29,9 @@ export class MyApplicationComponent implements OnInit {
   fetchJobsByUserId(userId: number): void {
     try {
 
-      this.service.getJobsByUserId(+localStorage.getItem('userId'));
+      this.service.getJobsByUserId(+localStorage.getItem('userId')).subscribe((result)=>{
+        this.jobs = result;
+      });
 
       // Replace with JobService API call later
       // Example mock data:
