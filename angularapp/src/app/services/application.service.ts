@@ -23,7 +23,7 @@ export class ApplicationService {
   }
 
   saveApplication(application: any): Observable<any> {
-    return this.http.post(this.baseUrl, application).pipe(catchError(this.handleError));
+    return this.http.post(`${this.baseUrl}`, application).pipe(catchError(this.handleError));
   }
 
   getApplicationsByUserId(userId: number): Observable<any[]> {

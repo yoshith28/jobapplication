@@ -32,7 +32,7 @@ export class JobService {
   }
 
   createJob(job: any): Observable<any> {
-    return this.http.post(this.baseUrl, job).pipe(catchError(this.handleError));
+    return this.http.post(`${this.baseUrl}`, job).pipe(catchError(this.handleError));
   }
 
   updateJob(id: number, job: any): Observable<any> {
