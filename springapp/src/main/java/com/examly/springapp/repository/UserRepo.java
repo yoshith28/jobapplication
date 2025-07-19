@@ -1,16 +1,35 @@
+// package com.examly.springapp.repository;
+
+// import java.util.Optional;
+
+// import org.springframework.data.jpa.repository.JpaRepository;
+// import org.springframework.stereotype.Repository;
+
+// import com.examly.springapp.model.User;
+
+
+// @Repository
+// public interface UserRepo extends JpaRepository<User, Integer> {
+    
+//     Optional<User> findByUsername(String username);
+
+// }
+
+
+
 package com.examly.springapp.repository;
 
-import java.util.Optional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.examly.springapp.model.User;
 
-
 @Repository
-public interface UserRepo extends JpaRepository<User, Integer> {
+public interface UserRepo extends JpaRepository<User,Long>{
     
-    Optional<User> findByUsername(String username);
+    @Query("select user from User user where user.username=?1")
+    User findByUserName(String username);
 
 }
+

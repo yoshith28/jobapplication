@@ -12,9 +12,9 @@ public class TestController {
     List<Job> li = null;
     TestController() {
         li = new ArrayList<>();
-        li.add(new Job(1,"associate","training","lti","bhubaneshwar"));
-        li.add(new Job(2,"specialist","thinking","mindtree","Mumbai"));
-        li.add(new Job(3,"developer","development","ltimindtree","hyderabad"));
+        li.add(new Job("associate","training","lti","bhubaneshwar"));
+        li.add(new Job("specialist","thinking","mindtree","Mumbai"));
+        li.add(new Job("developer","development","ltimindtree","hyderabad"));
 
     }
 
