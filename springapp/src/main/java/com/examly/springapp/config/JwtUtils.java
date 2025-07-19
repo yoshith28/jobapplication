@@ -1,5 +1,6 @@
 package com.examly.springapp.config;
 
+import java.security.Key;
 import java.util.Date;
 
 import org.springframework.security.core.userdetails.UserDetails;
@@ -7,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 
 @Component
 public class JwtUtils {
@@ -15,13 +17,15 @@ public class JwtUtils {
 	public static final String JWT_HEADER = "Authorization";
     //private final String jwtSecret = "SECRET_KEY";
     private final int jwtExpirationMs = 86400000;
-    @SuppressWarnings("deprecation")
+    Key key = Keys.hmacShaKeyFor(jwtSecret.getBytes()); //new line
+    // @SuppressWarnings("deprecation")
     public String generateToken(UserDetails userDetails){
         return Jwts.builder()
             .setSubject(userDetails.getUsername())
             .setIssuedAt(new Date())
             .setExpiration(new Date(System.currentTimeMillis()+jwtExpirationMs))
-            .signWith(SignatureAlgorithm.HS512,jwtSecret)
+            // .signWith(SignatureAlgorithm.HS512,jwtSecret)
+            .signWith(key)
             .compact();
     }
 
