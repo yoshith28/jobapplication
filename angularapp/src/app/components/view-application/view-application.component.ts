@@ -11,10 +11,7 @@ import { JobService } from 'src/app/services/job.service';
 })
 export class ViewApplicationComponent implements OnInit {
 
-  jobs = [
-    { id: 1, title: 'Java Developer', company: 'TechCorp', location: 'Delhi' },
-    { id: 2, title: 'Frontend Developer', company: 'CodeLabs', location: 'Bangalore' },
-  ];
+  jobs : any[] = [];
   applications : any[] = [];
 
   errorMessage: string = '';
@@ -47,16 +44,17 @@ export class ViewApplicationComponent implements OnInit {
 
   fetchJobs() {
     this.jobService.getAllJobs().subscribe((result)=>{
-      let sourceData = result;
+      this.jobs = result;
+      // let sourceData = result;
       // this.jobs = result;
-      for(let job of sourceData) {
-        let applications = job.applications;
-        console.log(applications);
+      // for(let job of sourceData) {
+      //   let applications = job.applications;
+      //   console.log(applications);
         
-        for(let app of applications) {
-          this.results.push({...app, jobTitle : job.title});
-        }
-      }
+      //   for(let app of applications) {
+      //     this.results.push({...app, jobTitle : job.title});
+      //   }
+      // }
     });
   }
 

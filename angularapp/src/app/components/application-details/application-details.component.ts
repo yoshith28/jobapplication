@@ -16,6 +16,8 @@ export class ApplicationDetailsComponent implements OnInit {
   appId: number=null;
   errorMessage = '';
   jobDetails: any;
+
+  jobs : any[] = [];
   
 
   constructor(private route: ActivatedRoute,private jobService:JobService) { }
@@ -32,6 +34,13 @@ export class ApplicationDetailsComponent implements OnInit {
   //   this.jobService.getJobById(this.jobId).subscribe((data)=>{this.jobDetails = data})
 
   // }
+
+  fetchJobs() {
+    this.jobService.getAllJobs().subscribe((result)=>{
+      this.jobs = result;
+  
+    });
+  }
 
   updateApplicationStatus(applicationId: number, newStatus: string): void {
     const application = this.jobDetails.applications.find((app: any) => app.id === applicationId);
