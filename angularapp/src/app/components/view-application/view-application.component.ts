@@ -1,6 +1,7 @@
 
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ApplicationService } from 'src/app/services/application.service';
 import { JobService } from 'src/app/services/job.service';
 
 @Component({
@@ -14,10 +15,11 @@ export class ViewApplicationComponent implements OnInit {
     { id: 1, title: 'Java Developer', company: 'TechCorp', location: 'Delhi' },
     { id: 2, title: 'Frontend Developer', company: 'CodeLabs', location: 'Bangalore' },
   ];
+  applications : any[] = [];
 
   errorMessage: string = '';
 
-  constructor(private router: Router, private service : JobService) { }
+  constructor(private router: Router, private service : JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
     this.fetchJobs();
@@ -25,8 +27,9 @@ export class ViewApplicationComponent implements OnInit {
 
   fetchJobs(): void {
     try {
-      this.service.getAllJobs().subscribe((res)=>{
-        this.jobs = res;
+      this.appService.getAllApplications().subscribe((res)=>{
+        // this.jobs = res;
+        this.applications = res;
       });
 
       // Here, mock data is used; later replace with JobService call

@@ -12,7 +12,7 @@ import { Application } from 'src/app/models/application.model';
 })
 export class MyApplicationComponent implements OnInit {
 
-  // jobs: any[] = [];
+  jobs: any[] = [];
   applicaions : any[] = [];
   errorMessage: string = '';
   currentUserId: number | null = null;
@@ -26,7 +26,9 @@ export class MyApplicationComponent implements OnInit {
   }
 
   fetchJobsByUserId(currentUserId) {
-    this.jobService.getJobsByUserId(currentUserId).subscribe();
+    this.jobService.getJobsByUserId(currentUserId).subscribe((result)=>{
+      this.jobs = result;
+    });
   }
 
   fetchApplicationsByUserId(userId: number): void {
