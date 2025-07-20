@@ -13,20 +13,20 @@ import { Application } from 'src/app/models/application.model';
 export class MyApplicationComponent implements OnInit {
 
   // jobs: any[] = [];
-  applicaions : Application[] = [];
+  applicaions : any[] = [];
   errorMessage: string = '';
   currentUserId: number | null = null;
 
-  constructor(private router: Router , private service : JobService, private appService : ApplicationService) { }
+  constructor(private router: Router , private jobService : JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
-    const userId = localStorage.getItem('userId');
-    if (userId) {
-      this.currentUserId = +userId;
-      this.fetchApplicationsByUserId(this.currentUserId);
-    } else {
-      this.errorMessage = 'User not logged in or User ID not found in local storage.';
-    }
+    this.currentUserId= +localStorage.getItem('userId');
+    this.fetchApplicationsByUserId(this.currentUserId);
+    
+  }
+
+  fetchJobsByUserId(currentUserId) {
+    this.jobService.getJobsByUserId(currentUserId).subscribe();
   }
 
   fetchApplicationsByUserId(userId: number): void {

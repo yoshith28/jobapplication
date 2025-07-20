@@ -38,6 +38,8 @@ export class JobListComponent implements OnInit {
     this.router.navigate(['/add-job', id]); // Navigates with job ID as param
   }
 
+
+
   deleteJob(id: number): void {
     // You’ll replace this with JobService.deleteJob(id) later
     // this.jobs = this.jobs.filter(job => job.id !== id);
@@ -49,8 +51,12 @@ export class JobListComponent implements OnInit {
     console.log(`Job with ID ${id} deleted.`);
   }
 
-  viewJobApplications(id: number): void {
-    this.router.navigate(['/application-details', id]);
+  // viewJobApplications(id: number): void {
+  //   this.router.navigate(['/application-details', id]);
+  // }
+
+  applyForJob(jobId : number) {
+    this.router.navigate(['/job-application'], jobId);
   }
 }
 
