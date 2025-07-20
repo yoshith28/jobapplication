@@ -13,7 +13,7 @@ import { Application } from 'src/app/models/application.model';
 export class MyApplicationComponent implements OnInit {
 
   jobs: any[] = [];
-  applicaions : any[] = [];
+  // applicaions : any[] = [];
   errorMessage: string = '';
   currentUserId: number | null = null;
 
@@ -33,10 +33,12 @@ export class MyApplicationComponent implements OnInit {
       let sourceData = result;
       // this.jobs = result;
       for(let job of sourceData) {
-        const applications = job.applicaions;
+        let applications = job.applications;
+        console.log(applications);
+        
         for(let app of applications) {
          
-          if(app.u.userId == currentUserId) {
+          if(app.user.userId === currentUserId) {
             this.results.push({...app, jobTitle : job.title});
           }
         }
@@ -44,17 +46,17 @@ export class MyApplicationComponent implements OnInit {
     });
   }
 
-  fetchApplicationsByUserId(userId: number): void {
-    try {
+  // fetchApplicationsByUserId(userId: number): void {
+  //   try {
 
-      this.appService.getApplicationsByUserId(userId).subscribe((result)=>{
-        this.applicaions = result;
-      });
+  //     this.appService.getApplicationsByUserId(userId).subscribe((result)=>{
+  //       this.applicaions = result;
+  //     });
 
-    } catch (error) {
-      this.errorMessage = 'Failed to load application history.';
-    }
-  }
+  //   } catch (error) {
+  //     this.errorMessage = 'Failed to load application history.';
+  //   }
+  // }
 }
 
 
