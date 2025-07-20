@@ -6,8 +6,8 @@
 <div>
 
     <div>
-        <h3>{{job.title}}</h3>
-        <p><strong>Company: </strong>{{job.company}}</p>
+        <h3>{{jobDetails.title}}</h3>
+        <p><strong>Company: </strong>{{jobDetails.company}}</p>
         <p><strong>Location: </strong>{{job.location}}</p>
         <p><strong>Description: </strong>{{job.description}}</p>
         <h3>Applications</h3>
@@ -17,9 +17,12 @@
             <p><strong>Skills: </strong>{{app.skills}}</p>
             <p><strong>Application Date: </strong>{{app.applicationDate | date : 'mediumDate'}}</p>
             <p><strong>Location Preference: </strong>{{app.locationPreference}}</p>
-            <select >
+            <select (change)="updateApplicationStatus(app.applicationId, $event.target.value)" >
                 <option value=""></option>
                 <option value="Pending">Pending</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
             </select>
 
 

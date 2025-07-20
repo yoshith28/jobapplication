@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { ApplicationService } from 'src/app/services/application.service';
 // import { Application } from 'src/app/models/application.model';
 // import { Job } from 'src/app/models/job.model';
 import { JobService } from 'src/app/services/job.service';
@@ -13,43 +14,43 @@ import { JobService } from 'src/app/services/job.service';
 
 export class ApplicationDetailsComponent implements OnInit {
 
-  appId: number=null;
+  jobId: number=null;
   errorMessage = '';
   jobDetails: any;
 
-  job : any = [];
   
 
-  constructor(private route: ActivatedRoute,private jobService:JobService) { }
+  selectedApplication : any = null;
+  
+
+  constructor(private route: ActivatedRoute,private jobService:JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
-    this.appId = Number(this.route.snapshot.paramMap.get('id'));
-    // this.fetchJobById();
+    this.jobId = Number(this.route.snapshot.paramMap.get('id'));
+    
+     this.fetchJobById();
   }
 
-  // fetchJobById(): void {
-  //   // later replace with JobService
-  //   // currently static mock data
+  fetchJobById(): void {
+    // later replace with JobService
+    // currently static mock data
 
-  //   this.jobService.getJobById(this.jobId).subscribe((data)=>{this.jobDetails = data})
+    this.jobService.getJobById(this.jobId).subscribe((data)=>{
+      this.jobDetails = data;
+    });
 
+  }
+
+  // fetchJobs() {
+  //   this.jobService.getJobById(this.jobId).subscribe((result)=>{
+  //     this.job = result;
+  
+  //   });
   // }
 
-  fetchJobs() {
-    this.jobService.getJobById(this.appId).subscribe((result)=>{
-      this.job = result;
-  
-    });
-  }
-
   updateApplicationStatus(applicationId: number, newStatus: string): void {
-    const application = this.jobDetails.applications.find((app: any) => app.id === applicationId);
-    if (application) {
-      application.status = newStatus;
-      // TODO: Call backend to persist update with JobService
-
-      
-    }
+    this.selectedApplication.status = 
+    this.appService.updateApplication
   }
 }
 
