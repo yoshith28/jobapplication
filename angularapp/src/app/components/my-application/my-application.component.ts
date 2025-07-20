@@ -17,29 +17,31 @@ export class MyApplicationComponent implements OnInit {
   errorMessage: string = '';
   currentUserId: number | null = null;
 
-  result : any[] = [];
+  results : any[] = [];
 
   constructor(private router: Router , private jobService : JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
     this.currentUserId= +localStorage.getItem('userId');
-    this.fetchApplicationsByUserId(this.currentUserId);
+    // this.fetchApplicationsByUserId(this.currentUserId);
+    this.fetchJobsByUserId(this.currentUserId);
     
   }
 
   fetchJobsByUserId(currentUserId) {
     this.jobService.getAllJobs().subscribe((result)=>{
-      this.jobs = result;
-    });
-    for(let job of this.jobs) {
-      const apps = job.applicaions;
-      for(let app of apps) {
-        const u = app.user;
-        if(u.userId === currentUserId) {
-          
+      let sourceData = result;
+      // this.jobs = result;
+      for(let job of sourceData) {
+        const applications = job.applicaions;
+        for(let app of applications) {
+         
+          if(app.u.userId == currentUserId) {
+            this.results.push({...app, jobTitle : job.title});
+          }
         }
       }
-    }
+    });
   }
 
   fetchApplicationsByUserId(userId: number): void {
