@@ -17,6 +17,8 @@ export class MyApplicationComponent implements OnInit {
   errorMessage: string = '';
   currentUserId: number | null = null;
 
+  result : any[] = [];
+
   constructor(private router: Router , private jobService : JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
@@ -26,9 +28,18 @@ export class MyApplicationComponent implements OnInit {
   }
 
   fetchJobsByUserId(currentUserId) {
-    this.jobService.getJobsByUserId(currentUserId).subscribe((result)=>{
+    this.jobService.getAllJobs().subscribe((result)=>{
       this.jobs = result;
     });
+    for(let job of this.jobs) {
+      const apps = job.applicaions;
+      for(let app of apps) {
+        const u = app.user;
+        if(u.userId === currentUserId) {
+          
+        }
+      }
+    }
   }
 
   fetchApplicationsByUserId(userId: number): void {
@@ -37,23 +48,6 @@ export class MyApplicationComponent implements OnInit {
       this.appService.getApplicationsByUserId(userId).subscribe((result)=>{
         this.applicaions = result;
       });
-
-      // Replace with JobService API call later
-      // Example mock data:
-      // this.jobs = [
-      //   {
-      //     title: 'Backend Developer',
-      //     company: 'Infosys',
-      //     location: 'Pune',
-      //     status: 'Interviewing'
-      //   },
-      //   {
-      //     title: 'Frontend Engineer',
-      //     company: 'Wipro',
-      //     location: 'Hyderabad',
-      //     status: 'Applied'
-      //   }
-      // ];
 
     } catch (error) {
       this.errorMessage = 'Failed to load application history.';
