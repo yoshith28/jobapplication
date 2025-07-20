@@ -32,7 +32,7 @@ export class ApplicationService {
   }
 
   updateApplication(id: number, application: any): Observable<any> {
-    return this.http.put(`${this.baseUrl}/${id}`, application).pipe(catchError(this.handleError));
+    return this.http.put(`${this.baseUrl}/status/${id}`, application).pipe(catchError(this.handleError));
   }
 
   deleteApplication(id: number): Observable<void> {

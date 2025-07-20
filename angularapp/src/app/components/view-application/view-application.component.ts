@@ -39,6 +39,8 @@ export class ViewApplicationComponent implements OnInit {
   // }
 
   viewJobDetails(jobId: number): void {
+    console.log("view application jobId" + jobId);
+    
     this.router.navigate(['/application-details', jobId]);
   }
 

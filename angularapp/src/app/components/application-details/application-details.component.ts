@@ -36,9 +36,9 @@ export class ApplicationDetailsComponent implements OnInit {
   fetchJobById(): void {
 
     this.jobService.getJobById(this.jobId).subscribe((data)=>{
-      console.log(this.jobDetails.title);
       
       this.jobDetails = data;
+      console.log(this.jobDetails.title);
       // this.selectedApplications = this.jobDetails.applicaions;
     });
 
