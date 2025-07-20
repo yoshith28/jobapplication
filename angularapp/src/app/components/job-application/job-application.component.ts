@@ -11,7 +11,7 @@ import { ApplicationService } from 'src/app/services/application.service';
 })
 export class JobApplicationComponent implements OnInit {
 
-  jobId: number;
+  jobId: number = null;
   application: any={};
   successMessage = "";
   errormessage = "";
@@ -19,7 +19,7 @@ export class JobApplicationComponent implements OnInit {
   constructor(private router:ActivatedRoute, private applicationService:ApplicationService ,private rt:Router) { }
 
   ngOnInit(): void {
-    this.jobId = +this.router.snapshot.paramMap.get('jobId')!;
+    this.jobId = +this.router.snapshot.paramMap.get('jobId');
   }
 
   submitApplication(){

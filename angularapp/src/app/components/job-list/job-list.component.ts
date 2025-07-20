@@ -15,9 +15,12 @@ export class JobListComponent implements OnInit {
   jobs: any[] = [];
   errorMessage: string = '';
 
+  role : string = '';
+
   constructor(private router: Router,private jobService:JobService) { }
 
   ngOnInit(): void {
+    this.role = localStorage.getItem('userRole');
     this.loadJobs();
   }
 
@@ -56,7 +59,7 @@ export class JobListComponent implements OnInit {
   // }
 
   applyForJob(jobId : number) {
-    this.router.navigate(['/job-application'], jobId);
+    this.router.navigate(['/job-application',jobId]);
   }
 }
 

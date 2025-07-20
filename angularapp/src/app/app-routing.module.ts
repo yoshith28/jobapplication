@@ -10,6 +10,7 @@ import { MyApplicationComponent } from './components/my-application/my-applicati
 import { ApplicationDetailsComponent } from './components/application-details/application-details.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { RegisterComponent } from './components/register/register.component';
+import { JobApplicationComponent } from './components/job-application/job-application.component';
 
 const routes: Routes = [
   {path:'', component:HomeComponent},
@@ -23,6 +24,7 @@ const routes: Routes = [
   {path:'home', component:HomeComponent},
   {path:'application-details/:id', component:ApplicationDetailsComponent},
   {path:'navbar', component:NavbarComponent},
+  {path:'job-application/:id', component:JobApplicationComponent},
   {path:'register', component:RegisterComponent, pathMatch:'full'}
   // {path:'**', redirectTo:'/login'}
 ];
