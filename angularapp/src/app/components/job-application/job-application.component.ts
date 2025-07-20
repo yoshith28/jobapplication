@@ -24,7 +24,7 @@ export class JobApplicationComponent implements OnInit {
 
   submitApplication(){
     this.application.jobId = this.jobId;
-    this.applicationService.saveApplication(this.application).subscribe({
+    this.applicationService.saveApplication(this.application, this.jobId).subscribe({
       next:()=>{
         this.successMessage = 'Application submitted successfully';
         this.rt.navigate(['/my-application']);

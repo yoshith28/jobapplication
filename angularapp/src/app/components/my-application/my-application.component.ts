@@ -2,6 +2,8 @@
 import { Component, Inject, Injectable, OnInit, Optional } from '@angular/core';
 import { Router } from '@angular/router';
 import { JobService } from 'src/app/services/job.service';
+import { ApplicationService } from 'src/app/services/application.service';
+import { Application } from 'src/app/models/application.model';
 
 @Component({
   selector: 'app-my-application',
@@ -10,27 +12,28 @@ import { JobService } from 'src/app/services/job.service';
 })
 export class MyApplicationComponent implements OnInit {
 
-  jobs: any[] = [];
+  // jobs: any[] = [];
+  applicaions : Application[] = [];
   errorMessage: string = '';
   currentUserId: number | null = null;
 
-  constructor(@Optional() @Inject(Router) private router: Router | null, private service : JobService) { }
+  constructor(private router: Router , private service : JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
     const userId = localStorage.getItem('userId');
     if (userId) {
       this.currentUserId = +userId;
-      this.fetchJobsByUserId(this.currentUserId);
+      this.fetchApplicationsByUserId(this.currentUserId);
     } else {
       this.errorMessage = 'User not logged in or User ID not found in local storage.';
     }
   }
 
-  fetchJobsByUserId(userId: number): void {
+  fetchApplicationsByUserId(userId: number): void {
     try {
 
-      this.service.getJobsByUserId(userId).subscribe((result)=>{
-        this.jobs = result;
+      this.appService.getApplicationsByUserId(userId).subscribe((result)=>{
+        this.applicaions = result;
       });
 
       // Replace with JobService API call later

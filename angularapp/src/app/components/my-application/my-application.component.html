@@ -4,15 +4,17 @@
   
     <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
   
-    <div *ngIf="jobs.length === 0 && !errorMessage">
+    <div *ngIf="applicaions.length === 0 && !errorMessage">
       <p>No job applications found.</p>
     </div>
   
-    <div *ngFor="let job of jobs" class="job-card">
+    <div *ngFor="let app of applicaions" class="job-card">
       <h3>{{ job.title }}</h3>
-      <p><strong>Company:</strong> {{ job.company }}</p>
-      <p><strong>Location:</strong> {{ job.location }}</p>
-      <p><strong>Status:</strong> {{ job.status }}</p>
+      <p><strong>Status:</strong> {{ app.status }}</p>
+      <p><strong>Years Of Experience:</strong> {{ app.yearsOfExperience }}</p>
+      <p><strong>Skills:</strong> {{ app.skills }}</p>
+      <p><strong>Application Date:</strong>{{ app.applicationDate | date : 'mediumDate' }}</p>
+      <p><strong>Loaction Preference:</strong>{{ app.locationPreference }}</p>
     </div>
   </div>
   
