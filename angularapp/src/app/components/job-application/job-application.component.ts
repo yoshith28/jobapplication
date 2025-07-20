@@ -1,6 +1,7 @@
 
 
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApplicationService } from 'src/app/services/application.service';
 
@@ -11,24 +12,29 @@ import { ApplicationService } from 'src/app/services/application.service';
 })
 export class JobApplicationComponent implements OnInit {
 
+  applicationForm : FormGroup;
+
   jobId: number = null;
-  application: any={};
+ 
   successMessage = "";
   errormessage = "";
 
-  constructor(private router:ActivatedRoute, private applicationService:ApplicationService ,private rt:Router) { }
+  constructor(private router:ActivatedRoute, private applicationService:ApplicationService ,private rt:Router, private fb : FormBuilder) { }
 
   ngOnInit(): void {
     this.jobId = +this.router.snapshot.paramMap.get('jobId');
+    this.applicationForm = this.fb.group({
+      yearsOfExperience : [null],
+      skills : [''],
+      locationPreference : ['']
+    });
   }
 
   submitApplication(){
-    this.application.jobId = this.jobId;
-    this.applicationService.saveApplication(this.application, this.jobId).subscribe({
-      next:()=>{
-        this.successMessage = 'Application submitted successfully';
-        this.rt.navigate(['/my-application']);
-      }
+  
+    this.applicationService.saveApplication(this.applicationForm.value, this.jobId).subscribe((result)=>{
+      alert('applied successfully');
+      this.rt.navigate(['/my-application']);
     })
   }
 

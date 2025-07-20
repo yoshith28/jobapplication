@@ -2,26 +2,20 @@
 <div class="application-form">
     <h2>Apply for Job #{{jobId}}</h2>
 
-    <form (ngSubmit)="submitApplication()" #form="ngForm">
-        <label>Name:</label>
-        <input type="text" [(ngModel)]="application.name" name="name" required>
+    <form (ngSubmit)="submitApplication()" [formGroup]="applicationForm" >
+       <label for="yearsOfExperience">Years Of Experience: </label>
+       <input type="number" name="yearsOfExperience" id="yearsOfExperience" formControlName="yearsOfExperience"  > <br>
 
-        <label>Email:</label>
-        <input type="email" [(ngModel)]="application.email" name="email" required>
+       <label for="skills">Skills: </label>
+       <input type="text" name="skills" id="skills" formControlName="skills" > <br>
 
-        <label>Mobile:</label>
-        <input type="tel" [(ngModel)]="application.mobile" name="mobile" required>
+       <label for="locationPreference">Location Preference: </label>
+       <input type="number" name="" id="locationPreference" formControlName="locationPreference"  > <br>
 
-        <label>Experience:</label>
-        <input type="text" [(ngModel)]="application.experience" name="experience" required>
+        <button type="submit" >Submit</button>
 
-        <label>Skills:</label>
-        <input type="text" [(ngModel)]="application.skills" name="skills" required>
-
-        <button type="submit" [disabled]="form.invalid">Submit</button>
-
-        <p class="success" *ngIf="successMessage">{{successMessage}}</p>
-        <p class="error" *ngIf="errormessage">{{errormessage}}</p>
+        <!-- <p class="success" *ngIf="successMessage">{{successMessage}}</p>
+        <p class="error" *ngIf="errormessage">{{errormessage}}</p> -->
 
 
     </form>
