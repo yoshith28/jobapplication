@@ -24,6 +24,7 @@ public class JobServiceImpl implements JobService {
     UserRepo userRepo;
     @Override
     public Job createJob(Job job) {
+        job.setPostedDate(LocalDate.now());
         job = jobRepository.save(job);
         return job;
     }
