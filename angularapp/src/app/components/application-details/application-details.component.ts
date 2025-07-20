@@ -26,17 +26,20 @@ export class ApplicationDetailsComponent implements OnInit {
   constructor(private route: ActivatedRoute,private jobService:JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
-    this.jobId = Number(this.route.snapshot.paramMap.get('id'));
+    this.jobId = +this.route.snapshot.paramMap.get('id');
+    console.log(this.jobId);
+    
     
      this.fetchJobById();
   }
 
   fetchJobById(): void {
-    // later replace with JobService
-    // currently static mock data
 
     this.jobService.getJobById(this.jobId).subscribe((data)=>{
+      console.log(this.jobDetails.title);
+      
       this.jobDetails = data;
+      // this.selectedApplications = this.jobDetails.applicaions;
     });
 
   }
@@ -49,8 +52,13 @@ export class ApplicationDetailsComponent implements OnInit {
   // }
 
   updateApplicationStatus(applicationId: number, newStatus: string): void {
-    this.selectedApplication.status = 
-    this.appService.updateApplication
+    this.appService.getApplicationById(applicationId).subscribe((data)=>{
+      this.selectedApplication = data;
+      this.selectedApplication.status = newStatus;
+      this.appService.updateApplication(applicationId, this.selectedApplication).subscribe((data)=>{
+        alert("Status updated successfully.");
+      });
+    });
   }
 }
 

@@ -8,10 +8,10 @@
     <div>
         <h3>{{jobDetails.title}}</h3>
         <p><strong>Company: </strong>{{jobDetails.company}}</p>
-        <p><strong>Location: </strong>{{job.location}}</p>
-        <p><strong>Description: </strong>{{job.description}}</p>
+        <p><strong>Location: </strong>{{jobDetails.location}}</p>
+        <p><strong>Description: </strong>{{jobDetails.description}}</p>
         <h3>Applications</h3>
-        <div *ngFor="let app of job.applications">
+        <div *ngFor="let app of jobDetails.applications">
             <p><strong>Applicant Name: </strong>{{app.user.username}}</p>
             <p><strong>Years Of Experience: </strong>{{app.yearsOfExperience}}</p>
             <p><strong>Skills: </strong>{{app.skills}}</p>
