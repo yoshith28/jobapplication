@@ -39,8 +39,8 @@ export class JobService {
     return this.http.put(`${this.baseUrl}/${id}`, job).pipe(catchError(this.handleError));
   }
 
-  deleteJob(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(catchError(this.handleError));
+  deleteJob(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/${id}`).pipe(catchError(this.handleError));
   }
 
   private handleError(error: any) {
