@@ -4,8 +4,10 @@ package com.examly.springapp.service;
 
 import java.util.List;
 
-import com.examly.springapp.model.Application;
+import org.springframework.stereotype.Service;
 
+import com.examly.springapp.model.Application;
+@Service
 public interface ApplicationService {
 
     List<Application>getAllApplications();

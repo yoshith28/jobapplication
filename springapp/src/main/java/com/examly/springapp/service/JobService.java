@@ -3,8 +3,11 @@ package com.examly.springapp.service;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.examly.springapp.model.Job;
 
+@Service
 public interface JobService {
     public Job createJob(Job job);
 
