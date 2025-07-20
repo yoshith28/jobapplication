@@ -19,7 +19,7 @@ import com.examly.springapp.model.Job;
 import com.examly.springapp.service.ApplicationServiceImpl;
 
 @RestController
-@CrossOrigin
+@CrossOrigin("*")
 public class ApplicationController {
 @Autowired
 ApplicationServiceImpl applicationServiceImpl;
