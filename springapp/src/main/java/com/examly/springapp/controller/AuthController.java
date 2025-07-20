@@ -45,9 +45,9 @@ public class AuthController {
             System.out.println(userDetails.getUsername()+" "+userDetails.getPassword());
             String token = jwtUtils.generateToken(userDetails);
             System.out.println(token);
-            Optional<User> userData = userService.loginUser(user);
-            if (userData.isPresent()) {
-                User u = userData.get();
+            // Optional<User> userData = userService.loginUser(user);
+            User u = userService.loginUser(user);
+            if (u != null) {
                 return ResponseEntity.ok(Map.of(
                         "token", token,
                         "id", u.getUserId(),
