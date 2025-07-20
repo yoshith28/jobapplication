@@ -59,6 +59,8 @@ export class JobListComponent implements OnInit {
   // }
 
   applyForJob(jobId : number) {
+    console.log(jobId);
+    
     this.router.navigate(['/job-application',jobId]);
   }
 }

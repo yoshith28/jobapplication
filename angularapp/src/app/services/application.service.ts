@@ -22,7 +22,7 @@ export class ApplicationService {
     return this.http.get<any>(`${this.baseUrl}/${id}`).pipe(catchError(this.handleError));
   }
 
-  saveApplication(application:any, jobId): Observable<any> {
+  saveApplication(application:any, jobId: number): Observable<any> {
     const userId = localStorage.getItem('userId');
     return this.http.post(`${this.baseUrl}/${jobId}/${userId}`, application).pipe(catchError(this.handleError));
   }

@@ -22,7 +22,7 @@ export class JobApplicationComponent implements OnInit {
   constructor(private router:ActivatedRoute, private applicationService:ApplicationService ,private rt:Router, private fb : FormBuilder) { }
 
   ngOnInit(): void {
-    this.jobId = +this.router.snapshot.paramMap.get('jobId');
+    this.jobId = +this.router.snapshot.paramMap.get('id');
     this.applicationForm = this.fb.group({
       yearsOfExperience : [null],
       skills : [''],
@@ -35,6 +35,10 @@ export class JobApplicationComponent implements OnInit {
     this.applicationService.saveApplication(this.applicationForm.value, this.jobId).subscribe((result)=>{
       alert('applied successfully');
       this.rt.navigate(['/my-application']);
+    },
+    (error)=>{
+      console.log(error);
+      
     })
   }
 
