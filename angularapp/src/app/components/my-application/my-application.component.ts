@@ -19,7 +19,7 @@ export class MyApplicationComponent implements OnInit {
 
   results : any[] = [];
 
-  constructor(private router: Router , private jobService : JobService, private appService : ApplicationService) { }
+  constructor(private jobService : JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
     this.currentUserId= +localStorage.getItem('userId');
@@ -50,7 +50,7 @@ export class MyApplicationComponent implements OnInit {
   //   try {
 
   //     this.appService.getApplicationsByUserId(userId).subscribe((result)=>{
-  //       this.applicaions = result;
+        
   //     });
 
   //   } catch (error) {
