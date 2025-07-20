@@ -14,6 +14,7 @@
     <p><strong>Skills:</strong> {{ app.skills }}</p>
     <p><strong>Application Date:</strong>{{ app.applicationDate | date : 'mediumDate' }}</p>
     <p><strong>Loaction Preference:</strong>{{ app.locationPreference }}</p>
+    <button type="button" routerLink="/application-details/{{app.id}}" >View Application Details</button>
   </div>
 </div>
 <!-- 

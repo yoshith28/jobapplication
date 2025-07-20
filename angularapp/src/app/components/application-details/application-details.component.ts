@@ -13,43 +13,25 @@ import { JobService } from 'src/app/services/job.service';
 
 export class ApplicationDetailsComponent implements OnInit {
 
-  jobId: number=0;
+  appId: number=null;
   errorMessage = '';
   jobDetails: any;
-  //  = {
-  //   id: 0,
-  //   title: 'Java Developer',
-  //   description: 'Responsible for backend development',
-  //   company: 'TechCorp',
-  //   location: 'Delhi',
-  //   applications: [
-  //     {
-        
-  //       id: 1,
-  //       name: 'Ravi',
-  //       email: 'ravi@gmail.com',
-  //       mobile: '9876543210',
-  //       experience: 2,
-  //       skills: 'Java, Spring Boot',
-  //       status: 'Applied'
-  //     }
-  //   ]
-  // };
+  
 
   constructor(private route: ActivatedRoute,private jobService:JobService) { }
 
   ngOnInit(): void {
-    this.jobId = Number(this.route.snapshot.paramMap.get('jobId'));
-    this.fetchJobById();
+    this.appId = Number(this.route.snapshot.paramMap.get('id'));
+    // this.fetchJobById();
   }
 
-  fetchJobById(): void {
-    // later replace with JobService
-    // currently static mock data
+  // fetchJobById(): void {
+  //   // later replace with JobService
+  //   // currently static mock data
 
-    this.jobService.getJobById(this.jobId).subscribe((data)=>{this.jobDetails = data})
+  //   this.jobService.getJobById(this.jobId).subscribe((data)=>{this.jobDetails = data})
 
-  }
+  // }
 
   updateApplicationStatus(applicationId: number, newStatus: string): void {
     const application = this.jobDetails.applications.find((app: any) => app.id === applicationId);
