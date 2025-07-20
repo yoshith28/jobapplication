@@ -17,7 +17,7 @@ export class ApplicationDetailsComponent implements OnInit {
   errorMessage = '';
   jobDetails: any;
 
-  jobs : any[] = [];
+  job : any = [];
   
 
   constructor(private route: ActivatedRoute,private jobService:JobService) { }
@@ -36,8 +36,8 @@ export class ApplicationDetailsComponent implements OnInit {
   // }
 
   fetchJobs() {
-    this.jobService.getAllJobs().subscribe((result)=>{
-      this.jobs = result;
+    this.jobService.getJobById(this.appId).subscribe((result)=>{
+      this.job = result;
   
     });
   }
