@@ -1,5 +1,3 @@
-
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
@@ -14,34 +12,32 @@ export class ApplicationService {
 
   constructor(private http: HttpClient) { }
 
-  getAllApplications(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}`).pipe(catchError(this.handleError));
+  getAllApplications(): Observable<any> {
+    return this.http.get(`${this.baseUrl}`);
   }
 
   getApplicationById(id: number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl}/${id}`).pipe(catchError(this.handleError));
+    return this.http.get(`${this.baseUrl}/${id}`);
   }
 
   saveApplication(application:any, jobId: number): Observable<any> {
     const userId = localStorage.getItem('userId');
-    return this.http.post(`${this.baseUrl}/${jobId}/${userId}`, application).pipe(catchError(this.handleError));
+    return this.http.post(`${this.baseUrl}/${jobId}/${userId}`, application);
   }
 
   getApplicationsByUserId(userId: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.baseUrl}/user/${userId}`).pipe(catchError(this.handleError));
+    return this.http.get<any[]>(`${this.baseUrl}/user/${userId}`);
   }
 
   updateApplication(id: number, application: any): Observable<any> {
-    return this.http.put(`${this.baseUrl}/status/${id}`, application).pipe(catchError(this.handleError));
+    return this.http.put(`${this.baseUrl}/status/${id}`, application);
   }
 
   deleteApplication(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(catchError(this.handleError));
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
-  private handleError(error: any) {
-    return throwError(() => error);
-  }
+ 
 }
 
 

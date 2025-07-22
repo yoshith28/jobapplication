@@ -4,7 +4,7 @@ import { AddJobComponent } from './components/add-job/add-job.component';
 import { ViewApplicationComponent } from './components/view-application/view-application.component';
 import { LoginComponent } from './components/login/login.component';
 import { HomeComponent } from './components/home/home.component';
-import { AuthGuard } from './auth.guard';
+// import { AuthGuard } from './auth.guard';
 import { JobListComponent } from './components/job-list/job-list.component';
 import { MyApplicationComponent } from './components/my-application/my-application.component';
 import { ApplicationDetailsComponent } from './components/application-details/application-details.component';
@@ -25,8 +25,8 @@ const routes: Routes = [
   {path:'application-details/:id', component:ApplicationDetailsComponent},
   {path:'navbar', component:NavbarComponent},
   {path:'job-application/:id', component:JobApplicationComponent},
-  {path:'register', component:RegisterComponent, pathMatch:'full'},
-  {path:'**', redirectTo:'/login'}
+  {path:'register', component:RegisterComponent, pathMatch:'full'}
+  // {path:'**', redirectTo:'/login'}
 ];
 
 @NgModule({

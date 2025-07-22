@@ -38,6 +38,7 @@ export class JobApplicationComponent implements OnInit {
       this.rt.navigate(['/my-application']);
     },
     (error)=>{
+      alert('Already applied to this job');
       console.log(error);
       
     })
