@@ -45,7 +45,7 @@ CREATE TABLE `application` (
   KEY `FK3ga1nw5lk8in7w6tn5d00s9vm` (`userid`),
   CONSTRAINT `FK3ga1nw5lk8in7w6tn5d00s9vm` FOREIGN KEY (`userid`) REFERENCES `user` (`user_id`),
   CONSTRAINT `FK61f0ef4d99u1newn8cwx30j98` FOREIGN KEY (`jobid`) REFERENCES `job` (`job_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -54,7 +54,7 @@ CREATE TABLE `application` (
 
 LOCK TABLES `application` WRITE;
 /*!40000 ALTER TABLE `application` DISABLE KEYS */;
-INSERT INTO `application` VALUES (1,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(2,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(3,'2025-07-20','Hyderabad','Java','Accepted',4,4,2),(4,'2025-07-20','Bangalore','Java','Applied succesfully',12,6,2);
+INSERT INTO `application` VALUES (1,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(2,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(3,'2025-07-20','Hyderabad','Java','Accepted',4,4,2),(4,'2025-07-20','Bangalore','Java','Applied succesfully',12,6,2),(5,'2025-07-22','Hyderabad','Java Angular Springboot','Applied succesfully',4,4,3);
 /*!40000 ALTER TABLE `application` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -107,7 +107,7 @@ CREATE TABLE `user` (
   `username` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `UK_sb8bbouer5wak8vyiiy4pf2bx` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -116,7 +116,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (1,'$2a$10$1QD.5jALIo2Ty5c4kEYBvelIwuQ/FIhe2a3m0Gch2co/hw1GgkaPe','ADMIN','yoshith28'),(2,'$2a$10$j.a2Vc7hEUKfkxsDZCagXuRLUE2ZxE9ljJjBSfOD1WOxYvBWXLvmq','USER','Manish');
+INSERT INTO `user` VALUES (1,'$2a$10$1QD.5jALIo2Ty5c4kEYBvelIwuQ/FIhe2a3m0Gch2co/hw1GgkaPe','ADMIN','yoshith28'),(2,'$2a$10$j.a2Vc7hEUKfkxsDZCagXuRLUE2ZxE9ljJjBSfOD1WOxYvBWXLvmq','USER','Manish'),(3,'$2a$10$vdO7hixPLvnxVwFTdbpizuV64aazmplrKQikzqiOuRXeH.CTr09ti','USER','anish');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -129,4 +129,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-07-22 12:10:22
+-- Dump completed on 2025-07-22 12:25:21
