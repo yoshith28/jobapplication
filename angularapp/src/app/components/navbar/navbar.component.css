@@ -40,36 +40,8 @@
     color: #ffd700;
 }
 
-.dropdown:hover .dropdown-menu {
-    display: block;
-    animation: fadeIn 0.3s ease-in-out;
-}
 
-.dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background-color: #6a6aff;
-    padding: 0.5rem 0;
-    border-radius: 5px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-}
 
-.dropdown-menu li {
-    padding: 0.5rem 1rem;
-}
-
-.dropdown-menu li a {
-    color: white;
-    display: block;
-}
-
-/* .dropdown-menu li a:hover {
-    background-color: #4e54c8;
-    border-radius: 3px;
-} */
 
 button {
     background-color: #ff4b5c;
@@ -104,7 +76,3 @@ button:hover {
     background-color: #4e54c8;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
