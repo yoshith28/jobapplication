@@ -1,35 +1,36 @@
-
+<app-navbar></app-navbar>
 <div class="job-list-container">
     <h2>Job List</h2>
-
+    
     <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
     <div *ngIf="jobs.length === 0 && !errorMessage">
         <p>No jobs available.</p>
     </div>
-
+    
     <div *ngFor="let job of jobs" class="job-card">
         <h3>{{ job.title }}</h3>
         <p><strong>Company:</strong> {{ job.company }}</p>
         <p><strong>Location:</strong> {{ job.location }}</p>
-
+        
         <button *ngIf="role === 'ADMIN'" (click)="updateJob(job.jobId)" class="update-btn">Update</button>
         <button *ngIf="role === 'ADMIN'" (click)="deleteJob(job.jobId)" class="delete-btn">Delete</button>
         <button *ngIf="role === 'USER' " (click)="applyForJob(job.jobId)" >Apply Job</button>
     </div>
 </div>	
 
+<router-outlet></router-outlet>
 <!-- <div class="job-list" >
     <h2>Job List</h2>
     
     <div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
     <div *ngIf="jobs.length === 0 && !errorMessage" >No jobs available.</div>
-
+    
     <div *ngFor="let job of jobs" class="job-card" >
         <h3>{{job.title}}</h3>
         <p><strong>Copany:</strong>{{job.company}}</p>
         <p><strong>Description:</strong>{{job.description}}</p>
         <p><strong>Location:</strong>{{job.location}}</p>
-
+        
         <button *ngIf="userRole === 'Admin'" (click)="navigateToApplicationDetails(job.jobId)" >Update</button>
         <button *ngIf="userRole === 'Admin'" class="delete" (click)="deleteJob(job.jobId)" >Delete</button>
         <button *ngIf="userRole !== 'Admin'" (click)="navigateToApplicationDetails(job.jobId)" >Apply</button>

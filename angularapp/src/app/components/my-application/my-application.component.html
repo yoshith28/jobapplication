@@ -1,34 +1,35 @@
-
+<app-navbar></app-navbar>
 <div class="application-history-container">
-    <h2>My Job Applications</h2>
+  <h2>My Job Applications</h2>
   
-    
-    <div *ngIf="results.length === 0">
-      <p>No job applications found.</p>
-    </div>
-    
-    <div *ngFor="let app of results" class="job-card">
-      <p><strong>Job Title:</strong>{{app.jobTitle}}</p>
-      <p><strong>Status:</strong> {{ app.status }}</p>
-      <p><strong>Years Of Experience:</strong> {{ app.yearsOfExperience }}</p>
-      <p><strong>Skills:</strong> {{ app.skills }}</p>
-      <p><strong>Application Date:</strong>{{ app.applicationDate | date : 'mediumDate' }}</p>
-      <p><strong>Loaction Preference:</strong>{{ app.locationPreference }}</p>
-    </div>
+  
+  <div *ngIf="results.length === 0">
+    <p>No job applications found.</p>
   </div>
   
-  
-  <!-- <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div> -->
+  <div *ngFor="let app of results" class="job-card">
+    <p><strong>Job Title:</strong>{{app.jobTitle}}</p>
+    <p><strong>Status:</strong> {{ app.status }}</p>
+    <p><strong>Years Of Experience:</strong> {{ app.yearsOfExperience }}</p>
+    <p><strong>Skills:</strong> {{ app.skills }}</p>
+    <p><strong>Application Date:</strong>{{ app.applicationDate | date : 'mediumDate' }}</p>
+    <p><strong>Loaction Preference:</strong>{{ app.locationPreference }}</p>
+  </div>
+</div>
+
+<router-outlet></router-outlet>
+
+<!-- <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div> -->
 <!-- <div class="application-list" >
-    <h2>My Applications</h2>
-
-    <div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
+  <h2>My Applications</h2>
+  
+  <div *ngIf="errorMessage" class="error" >{{errorMessage}}</div>
     <div *ngIf="jobs.length === 0 && !errorMessage" >No applications found.</div>
-
+    
     <div *ngFor="let job of jobs" class="application-card" >
-        <h3>{{job.title}}</h3>
-        <p><strong>Company:</strong> {{job.company}}</p>
-        <p><strong>Location:</strong> {{job.location}}</p>
+      <h3>{{job.title}}</h3>
+      <p><strong>Company:</strong> {{job.company}}</p>
+      <p><strong>Location:</strong> {{job.location}}</p>
         <p><strong>Status:</strong> {{job.status}}</p>
-    </div>
-</div> -->
+      </div>
+    </div> -->

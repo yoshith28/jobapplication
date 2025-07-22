@@ -1,4 +1,4 @@
-
+<app-navbar></app-navbar>
 <nav class="navbar-component" >
     <h1><a routerLink="/" style="text-decoration: none; color: inherit;">CareerVault</a></h1>
     <ul *ngIf="!isLoggedin">
@@ -9,7 +9,7 @@
     <ul *ngIf="isLoggedin">
         <li>Welcome, {{ userName }} ({{ userRole }})</li>
         <li><a routerLink="/">Home</a></li>
-
+        
         <ng-container *ngIf="userRole === 'ADMIN'">
             <li class="dropdown">
                 Job
@@ -20,15 +20,15 @@
             </li>
             <li><a routerLink="/view-all-application">Applications</a></li>
         </ng-container>
-
+        
         <ng-container *ngIf="userRole === 'USER'">
             <li><a routerLink="/job-list">Job List</a></li>
             <li><a routerLink="/my-application">My Application</a></li>
         </ng-container>
-
+        
         <li><button (click)="confirmLogout()">Logout</button></li>
     </ul>
-
+    
     <div *ngIf="showLogoutPopup" class="popup">
         <p>Are you sure you want to logout?</p>
         <button (click)="logout()">Yes, Logout</button>
@@ -36,3 +36,5 @@
     </div>
 </nav>
 
+
+<router-outlet></router-outlet>

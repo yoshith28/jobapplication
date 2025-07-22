@@ -1,6 +1,8 @@
+<app-navbar></app-navbar>
+
 <div class="applications-container">
   <h2>All Applications</h2>
-
+  
   
   <!-- <div *ngIf="job.applications.length === 0">
     <p>No job applications found.</p>
@@ -13,17 +15,18 @@
   </div>
 </div>
 
+<router-outlet></router-outlet>
 <!-- <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div> -->
 
 <!-- 
-<div class="application-list">
+  <div class="application-list">
     <h2>Job Applications</h2>
-  
+    
     
     <div *ngIf="errorMessage" class="error-message">
       {{ errorMessage }}
     </div>
-  
+    
     
     <table *ngIf="jobs.length > 0; else noApplications">
       <thead>

@@ -1,3 +1,4 @@
+<app-navbar></app-navbar>
 <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
     <input name="username" [(ngModel)]="user.username" placeholder="Username" required /><br><br>
     <input name="password" type="password" [(ngModel)]="user.password" placeholder="Password" required /><br><br>
@@ -9,3 +10,4 @@
     <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
     <button type="submit">Login</button><br><br>
 </form>
+<router-outlet></router-outlet>

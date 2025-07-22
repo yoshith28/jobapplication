@@ -1,24 +1,26 @@
-
+<app-navbar></app-navbar>
 <div class="application-form">
     <h2>Apply for Job </h2>
-
+    
     <form (ngSubmit)="submitApplication()" [formGroup]="applicationForm" >
        <label for="yearsOfExperience">Years Of Experience: </label>
        <input type="number" name="yearsOfExperience" id="yearsOfExperience" formControlName="yearsOfExperience"  > <br>
 
        <label for="skills">Skills: </label>
        <input type="text" name="skills" id="skills" formControlName="skills" > <br>
-
+       
        <label for="locationPreference">Location Preference: </label>
        <input type="text" name="locationPreference" id="locationPreference" formControlName="locationPreference"  > <br>
-
-        <button type="submit" >Submit</button>
-
-        <!-- <p class="success" *ngIf="successMessage">{{successMessage}}</p>
+       
+       <button type="submit" >Submit</button>
+       
+       <!-- <p class="success" *ngIf="successMessage">{{successMessage}}</p>
         <p class="error" *ngIf="errormessage">{{errormessage}}</p> -->
-
-
+        
+        
     </form>
-
+    
 </div>
 
+
+<router-outlet></router-outlet>
