@@ -80,7 +80,7 @@ CREATE TABLE `job` (
   PRIMARY KEY (`job_id`),
   KEY `FKtdctvjuwshux1vuw4xk1u92yb` (`user_user_id`),
   CONSTRAINT `FKtdctvjuwshux1vuw4xk1u92yb` FOREIGN KEY (`user_user_id`) REFERENCES `user` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -89,7 +89,7 @@ CREATE TABLE `job` (
 
 LOCK TABLES `job` WRITE;
 /*!40000 ALTER TABLE `job` DISABLE KEYS */;
-INSERT INTO `job` VALUES (4,'LtiMindtree','2025-09-20','Angular and Spring Boot','1 Year','Graduate Trainee','Hyderebad',NULL,100000,'Java Developer',NULL),(6,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(7,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(8,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL);
+INSERT INTO `job` VALUES (4,'LtiMindtree','2025-09-20','Angular and Spring Boot','1 Year','Graduate Trainee','Hyderebad',NULL,100000,'Java Developer',NULL),(6,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(7,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(8,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(10,'LtiMindtree',NULL,'CI/CD Pipelines',NULL,NULL,'Hyderabad','2025-07-22',0,'Cloud Engineer',NULL);
 /*!40000 ALTER TABLE `job` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -129,4 +129,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-07-22 16:07:53
+-- Dump completed on 2025-07-22 16:22:46
