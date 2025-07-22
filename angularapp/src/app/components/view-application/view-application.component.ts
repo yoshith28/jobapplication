@@ -25,18 +25,7 @@ export class ViewApplicationComponent implements OnInit {
     
   }
 
-  // fetchJobs(): void {
-  //   try {
-  //     this.appService.getAllApplications().subscribe((res)=>{
-  //       // this.jobs = res;
-  //       this.applications = res;
-  //     });
-
-  //     // Here, mock data is used; later replace with JobService call
-  //   } catch (err) {
-  //     this.errorMessage = 'Failed to load jobs.';
-  //   }
-  // }
+  
 
   viewJobDetails(jobId: number): void {
     console.log("view application jobId" + jobId);
@@ -47,16 +36,7 @@ export class ViewApplicationComponent implements OnInit {
   fetchJobs() {
     this.jobService.getAllJobs().subscribe((result)=>{
       this.jobs = result;
-      // let sourceData = result;
-      // this.jobs = result;
-      // for(let job of sourceData) {
-      //   let applications = job.applications;
-      //   console.log(applications);
-        
-      //   for(let app of applications) {
-      //     this.results.push({...app, jobTitle : job.title});
-      //   }
-      // }
+      
     });
   }
 
