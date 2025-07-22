@@ -66,10 +66,10 @@
     display: block;
 }
 
-.dropdown-menu li a:hover {
+/* .dropdown-menu li a:hover {
     background-color: #4e54c8;
     border-radius: 3px;
-}
+} */
 
 button {
     background-color: #ff4b5c;
