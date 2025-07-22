@@ -28,6 +28,7 @@ export class JobApplicationComponent implements OnInit {
       skills : [''],
       locationPreference : ['']
     });
+    
   }
 
   submitApplication(){

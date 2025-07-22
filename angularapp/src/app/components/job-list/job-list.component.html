@@ -14,7 +14,6 @@
 
         <button *ngIf="role === 'ADMIN'" (click)="updateJob(job.jobId)" class="update-btn">Update</button>
         <button *ngIf="role === 'ADMIN'" (click)="deleteJob(job.jobId)" class="delete-btn">Delete</button>
-        <!-- <button (click)="viewJobApplications(job.jobId)" class="view-btn">View Applications</button> -->
         <button *ngIf="role === 'USER' " (click)="applyForJob(job.jobId)" >Apply Job</button>
     </div>
 </div>	

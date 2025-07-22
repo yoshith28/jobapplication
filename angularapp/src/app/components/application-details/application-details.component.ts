@@ -18,11 +18,8 @@ export class ApplicationDetailsComponent implements OnInit {
   errorMessage = '';
   jobDetails: any;
 
-  
-
   selectedApplication : any = null;
   
-
   constructor(private route: ActivatedRoute,private jobService:JobService, private appService : ApplicationService) { }
 
   ngOnInit(): void {
