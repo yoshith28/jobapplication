@@ -29,7 +29,7 @@ public ResponseEntity<?> saveApplication(@RequestBody Application application){
     application=applicationServiceImpl.saveApplication(application);
     return ResponseEntity.status(201).body(application);
 }
-// extra
+
 @PostMapping("/api/applications/{jobId}/{userId}")
 public ResponseEntity<?> createApplicationByUser(@RequestBody Application application,@PathVariable int jobId,@PathVariable long userId){
     application=applicationServiceImpl.createApplicationByUser(application,jobId,userId);
