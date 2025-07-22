@@ -1,7 +1,6 @@
 
 package com.examly.springapp.model;
 
-import java.sql.Date;
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;

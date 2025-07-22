@@ -24,7 +24,6 @@ private long userId;
 private String username;
 private String password;
 private String role;
-// private LocalDate dob;
 @OneToMany(mappedBy = "user")
 @JsonBackReference
 private List<Job> jobs;
