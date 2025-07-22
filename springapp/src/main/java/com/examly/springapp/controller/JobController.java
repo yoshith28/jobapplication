@@ -87,13 +87,6 @@ public class JobController {
         return ResponseEntity.status(404).body("There are no jobs");
     }
 
-    @GetMapping("/api/jobs/salary/{minsalary}/{maxsalary}")
-    public ResponseEntity<?> getJobsBySalary(@PathVariable double minsalary,@PathVariable double maxsalary){
-        List<Job> list=jobServiceImpl.getJobsBySalary(minsalary,maxsalary);
-        if(!list.isEmpty())
-        return ResponseEntity.status(200).body(list);
-        return ResponseEntity.status(404).body("There are no jobs");
-    }
 
     @GetMapping("/api/jobs/type/{jobType}")
     public ResponseEntity<?> getJobsByType(@PathVariable String jobType){
