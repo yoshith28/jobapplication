@@ -24,7 +24,7 @@ export class AuthService {
     return this.http.post(`${this.baseUrl}/login`, credentials);
   }
 
-  register(data: any): Observable<any> {
+  register(data: any): Observable<any> {                 //called
     return this.http.post(`${this.baseUrl}/register`, data);
   }
 

@@ -22,11 +22,8 @@ export class RegisterComponent implements OnInit {
   ngOnInit(): void { }
 
   register(form: NgForm) {
-    if (
-      form.invalid ||
-      !this.isPasswordStrong(this.user.password) ||
-      this.user.password !== this.user.confirmPassword
-    ) {
+    if ( form.invalid || !this.isPasswordStrong(this.user.password) || this.user.password !== this.user.confirmPassword) {
+
       this.errorMessage = this.getErrorMsg();
       return;
     }
@@ -70,21 +67,3 @@ export class RegisterComponent implements OnInit {
 
 
 
-
-// import { Component, OnInit } from '@angular/core';
-
-// @Component({
-//   selector: 'app-register',
-//   templateUrl: './register.component.html',
-//   styleUrls: ['./register.component.css']
-// })
-// export class RegisterComponent implements OnInit {
-
-//   constructor() { }
-//   username : string= '';
-//   password : string = '';
-//   email : string = '';
-//   ngOnInit(): void {
-//   }
-
-// }
