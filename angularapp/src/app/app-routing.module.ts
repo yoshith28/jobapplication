@@ -4,7 +4,6 @@ import { AddJobComponent } from './components/add-job/add-job.component';
 import { ViewApplicationComponent } from './components/view-application/view-application.component';
 import { LoginComponent } from './components/login/login.component';
 import { HomeComponent } from './components/home/home.component';
-// import { AuthGuard } from './auth.guard';
 import { JobListComponent } from './components/job-list/job-list.component';
 import { MyApplicationComponent } from './components/my-application/my-application.component';
 import { ApplicationDetailsComponent } from './components/application-details/application-details.component';
