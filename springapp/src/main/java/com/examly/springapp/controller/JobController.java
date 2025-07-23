@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.model.Job;
+import com.examly.springapp.service.JobService;
 import com.examly.springapp.service.JobServiceImpl;
+import com.examly.springapp.service.UserService;
 import com.examly.springapp.service.UserServiceImpl;
 
 @RestController
@@ -22,23 +24,20 @@ import com.examly.springapp.service.UserServiceImpl;
 public class JobController {
 
     @Autowired
-    JobServiceImpl jobServiceImpl;
+    JobService jobServiceImpl;
     @Autowired
-    UserServiceImpl userServiceImpl;
+    UserService userServiceImpl;
 
     @PostMapping("/api/jobs")
     public ResponseEntity<?> createJob(@RequestBody Job job) {
         job = jobServiceImpl.createJob(job);
-        if(job!=null)
-        return ResponseEntity.status(201).body(job);
+        if(job!=null) {
+
+            return ResponseEntity.status(201).body(job);
+        }
         return ResponseEntity.status(404).body(null);
     }
 
-    // @PostMapping("/api/jobs/{userId}")
-    // public ResponseEntity<?> createJobByAdmin(@RequestBody Job job,@PathVariable long userId) {
-    //     job = jobServiceImpl.createJobByAdmin(job,userId);
-    //     return ResponseEntity.status(201).body(job);
-    // }
 
     @PutMapping("/api/jobs/{jobId}")
     public ResponseEntity<?> updateJob(@RequestBody Job job, @PathVariable int jobId) {
@@ -49,16 +48,20 @@ public class JobController {
     @GetMapping("/api/jobs")
     public ResponseEntity<?> getAllJobs() {
         List<Job> list = jobServiceImpl.getAllJobs();
-        if(!list.isEmpty())
-        return ResponseEntity.status(200).body(list);
+        if(!list.isEmpty()) {
+            return ResponseEntity.status(200).body(list);
+
+        }
         return ResponseEntity.status(404).body("no jobs found");
     }
 
     @GetMapping("/api/jobs/{jobId}")
     public ResponseEntity<?> getJobById(@PathVariable int jobId) {
         Job job = jobServiceImpl.getJobById(jobId);
-        if(job!=null)
-        return ResponseEntity.status(200).body(job);
+        if(job!=null) {
+
+            return ResponseEntity.status(200).body(job);
+        }
         return ResponseEntity.status(404).body("Job not found");
     }
 
