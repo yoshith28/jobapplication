@@ -27,7 +27,7 @@ export class LoginComponent implements OnInit {
     const loginPayload = {
       username: this.user.username,
       password: this.user.password,
-      role: this.user.role   // Make sure this field exists and is bound in your form
+      role: this.user.role  
     };
   
     this.authService.login(loginPayload).subscribe({
