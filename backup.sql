@@ -54,7 +54,7 @@ CREATE TABLE `application` (
 
 LOCK TABLES `application` WRITE;
 /*!40000 ALTER TABLE `application` DISABLE KEYS */;
-INSERT INTO `application` VALUES (1,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(2,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(4,'2025-07-20','Bangalore','Java','Applied succesfully',12,6,2),(6,'2025-07-23','Hyderabad','Java','Applied succesfully',4,6,3),(7,'2025-07-23','Hyderabad','AWS','Applied succesfully',4,10,4);
+INSERT INTO `application` VALUES (1,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(2,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(4,'2025-07-20','Bangalore','Java','Applied succesfully',12,6,2),(6,'2025-07-23','Hyderabad','Java','Applied succesfully',4,6,3),(7,'2025-07-23','Hyderabad','AWS','Accepted',4,10,4);
 /*!40000 ALTER TABLE `application` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -80,7 +80,7 @@ CREATE TABLE `job` (
   PRIMARY KEY (`job_id`),
   KEY `FKtdctvjuwshux1vuw4xk1u92yb` (`user_user_id`),
   CONSTRAINT `FKtdctvjuwshux1vuw4xk1u92yb` FOREIGN KEY (`user_user_id`) REFERENCES `user` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -129,4 +129,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-07-23 17:32:16
+-- Dump completed on 2025-07-23 17:47:15
