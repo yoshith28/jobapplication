@@ -16,7 +16,7 @@ export class JobService {
 
   constructor(private http: HttpClient) { }
 
-  getAllJobs(): Observable<any[]> {
+  getAllJobs(): Observable<any[]> {           //called
     return this.http.get<any[]>(`${this.baseUrl}`);
   }
 
@@ -36,7 +36,7 @@ export class JobService {
     return this.http.put(`${this.baseUrl}/${id}`, job);
   }
 
-  deleteJob(id: number): Observable<any> {
+  deleteJob(id: number): Observable<any> {      //called
     return this.http.delete(`${this.baseUrl}/${id}`);
   }
 

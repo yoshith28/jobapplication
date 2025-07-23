@@ -19,7 +19,7 @@ export class ApplicationService {
     return this.http.get(`${this.baseUrl}/${id}`);
   }
 
-  saveApplication(application:any, jobId: number): Observable<any> {
+  saveApplication(application:any, jobId: number): Observable<any> {    //called
     const userId = localStorage.getItem('userId');
     return this.http.post(`${this.baseUrl}/${jobId}/${userId}`, application);
   }

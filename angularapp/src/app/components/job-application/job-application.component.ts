@@ -15,9 +15,6 @@ export class JobApplicationComponent implements OnInit {
   applicationForm : FormGroup;
 
   jobId: number = null;
- 
-  successMessage = "";
-  errormessage = "";
 
   constructor(private router:ActivatedRoute, private applicationService:ApplicationService ,private rt:Router, private fb : FormBuilder) { }
 
