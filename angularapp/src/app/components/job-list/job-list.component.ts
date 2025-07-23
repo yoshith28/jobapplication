@@ -44,8 +44,7 @@ export class JobListComponent implements OnInit {
 
 
   deleteJob(id: number): void {
-    // You’ll replace this with JobService.deleteJob(id) later
-    // this.jobs = this.jobs.filter(job => job.id !== id);
+    
     this.jobService.deleteJob(id).subscribe(()=>{
       console.log("*****************************************")
       this.loadJobs();
@@ -65,34 +64,3 @@ export class JobListComponent implements OnInit {
   }
 }
 
-
-
-// export class JobListComponent implements OnInit {
-
-//   jobs : Job[] = [];
-//   errorMessage : string = '';
-//   userRole : string = '';
-//   constructor(private router : Router) { }
-
-//   ngOnInit(): void {
-//     this.userRole = localStorage.getItem('userRole') || '';
-//     this.loadJobs();
-//   }
-//   loadJobs(): void {
-
-//   }
-
-//   navigateToApplicationDeatils(jobId : number) {
-//     this.router.navigate(['/',jobId]);
-//   }
-
-//   deleteJob(jobId : number) : void {
-
-//   }
-
-//   updateJob(id : number) {
-//     this.router.navigate(['/add-job',id]);
-//   }
-  
-
-// }

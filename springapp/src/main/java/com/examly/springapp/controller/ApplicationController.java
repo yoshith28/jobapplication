@@ -54,11 +54,7 @@ public ResponseEntity<?> updateApplication(@RequestBody Application application,
      return ResponseEntity.status(200).body(application);
 }
 
-// @PutMapping("api/applications/userandjob/{id}")
-// public ResponseEntity<?> updateApplicationByUser(@RequestBody Application application,@PathVariable int id){
-//      application=applicationServiceImpl.updateApplicationByUser(id,application);
-//      return ResponseEntity.status(200).body(application);
-// }
+
 @DeleteMapping("api/applications/{id}")
 public ResponseEntity<?> deleteApplication(@PathVariable int id){
      applicationServiceImpl.deleteApplication(id);

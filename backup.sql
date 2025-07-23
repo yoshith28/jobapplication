@@ -54,7 +54,7 @@ CREATE TABLE `application` (
 
 LOCK TABLES `application` WRITE;
 /*!40000 ALTER TABLE `application` DISABLE KEYS */;
-INSERT INTO `application` VALUES (1,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(2,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(3,'2025-07-20','Hyderabad','Java','Accepted',4,4,2),(4,'2025-07-20','Bangalore','Java','Applied succesfully',12,6,2),(5,'2025-07-22','Hyderabad','Java Angular Springboot','Applied succesfully',4,4,3),(6,'2025-07-23','Hyderabad','Java','Applied succesfully',4,6,3);
+INSERT INTO `application` VALUES (1,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(2,'2025-07-20','Hyderabad','Full STack','Interview Scheduled',1,NULL,2),(4,'2025-07-20','Bangalore','Java','Applied succesfully',12,6,2),(6,'2025-07-23','Hyderabad','Java','Applied succesfully',4,6,3);
 /*!40000 ALTER TABLE `application` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -89,7 +89,7 @@ CREATE TABLE `job` (
 
 LOCK TABLES `job` WRITE;
 /*!40000 ALTER TABLE `job` DISABLE KEYS */;
-INSERT INTO `job` VALUES (4,'LtiMindtree','2025-09-20','Angular and Spring Boot','1 Year','Graduate Trainee','Hyderebad',NULL,100000,'Java Developer',NULL),(6,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(7,'string','2025-07-23','string','string','string','string',NULL,0,'fytfgkj',NULL),(8,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(10,'LtiMindtree',NULL,'CI/CD Pipelines',NULL,NULL,'Hyderabad','2025-07-22',0,'Cloud Engineer',NULL);
+INSERT INTO `job` VALUES (6,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(8,'Tech Corp',NULL,'Develop and maintain software',NULL,NULL,'New York','2025-07-20',0,'Software Developer',NULL),(10,'LtiMindtree',NULL,'CI/CD Pipelines',NULL,NULL,'Hyderabad','2025-07-22',0,'Cloud Engineer',NULL);
 /*!40000 ALTER TABLE `job` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -129,4 +129,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-07-23  9:16:58
+-- Dump completed on 2025-07-23  9:32:00

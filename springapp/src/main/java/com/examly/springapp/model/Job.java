@@ -29,7 +29,7 @@ private LocalDate postedDate;
 private LocalDate deadline;
 private String jobType;
 private String experienceLevel;
-@OneToMany(mappedBy = "job",cascade = CascadeType.ALL,orphanRemoval = true)
+@OneToMany(mappedBy = "job",cascade = CascadeType.ALL)
 private List<Application> applications;
 @ManyToOne
 @JsonBackReference
