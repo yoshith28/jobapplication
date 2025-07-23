@@ -10,9 +10,9 @@ import { BehaviorSubject, Observable } from 'rxjs';
 export class AuthService {
   baseUrl: string = 'https://8080-aeecdbdbcb329136753cdfbcccefone.project.examly.io/api/user';
 
-  // private authStatus = new BehaviorSubject<boolean>(this.hasToken());
-  // private userRoleSubject = new BehaviorSubject<string | null>(localStorage.getItem('userRole'));
-  // private userIdSubject = new BehaviorSubject<number | null>(+localStorage.getItem('userId')!);
+  private authStatus = new BehaviorSubject<boolean>(this.hasToken());
+  private userRoleSubject = new BehaviorSubject<string | null>(localStorage.getItem('userRole'));
+  private userIdSubject = new BehaviorSubject<number | null>(+localStorage.getItem('userId')!);
 
   constructor(private http: HttpClient) { }
 
@@ -28,28 +28,28 @@ export class AuthService {
     return this.http.post(`${this.baseUrl}/register`, data);
   }
 
-  // logout(): void {
-  //   localStorage.clear();
-  //   this.authStatus.next(false);
-  //   this.userRoleSubject.next(null);
-  //   this.userIdSubject.next(null);
-  // }
+  logout(): void {
+    localStorage.clear();
+    this.authStatus.next(false);
+    this.userRoleSubject.next(null);
+    this.userIdSubject.next(null);
+  }
 
-  // isAuthenticated(): boolean {
-  //   return !!localStorage.getItem('token');
-  // }
+  isAuthenticated(): boolean {
+    return !!localStorage.getItem('token');
+  }
 
-  // getAuthStatus(): Observable<boolean> {
-  //   return this.authStatus.asObservable();
-  // }
+  getAuthStatus(): Observable<boolean> {
+    return this.authStatus.asObservable();
+  }
 
-  // getUserId(): number | null {
-  //   return this.userIdSubject.value;
-  // }
+  getUserId(): number | null {
+    return this.userIdSubject.value;
+  }
 
-  // getUserRole(): string | null {
-  //   return this.userRoleSubject.value;
-  // }
+  getUserRole(): string | null {
+    return this.userRoleSubject.value;
+  }
 }
 
 
