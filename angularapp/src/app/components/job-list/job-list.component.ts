@@ -26,7 +26,6 @@ export class JobListComponent implements OnInit {
 
   loadJobs(): void {
     try {
-      // Use service later; for now mock data
       this.jobService.getAllJobs().subscribe((data)=>{
         this.jobs=data;
         console.log(data);

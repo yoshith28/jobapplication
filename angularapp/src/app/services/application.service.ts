@@ -15,7 +15,7 @@ export class ApplicationService {
     return this.http.get(`${this.baseUrl}`);
   }
 
-  getApplicationById(id: number): Observable<any> {
+  getApplicationById(id: number): Observable<any> {  //called
     return this.http.get(`${this.baseUrl}/${id}`);
   }
 
@@ -28,7 +28,7 @@ export class ApplicationService {
     return this.http.get<any[]>(`${this.baseUrl}/user/${userId}`);
   }
 
-  updateApplication(id: number, application: any): Observable<any> {
+  updateApplication(id: number, application: any): Observable<any> {   //called
     return this.http.put(`${this.baseUrl}/status/${id}`, application);
   }
 
