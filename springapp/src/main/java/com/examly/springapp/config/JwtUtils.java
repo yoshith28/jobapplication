@@ -15,7 +15,6 @@ public class JwtUtils {
 
     public static final String jwtSecret ="secretsfhsfjhdkjngdfjkgfgjdlkfjsdkfjsd";
 	public static final String JWT_HEADER = "Authorization";
-    //private final String jwtSecret = "SECRET_KEY";
     private final int jwtExpirationMs = 86400000;
     Key key = Keys.hmacShaKeyFor(jwtSecret.getBytes()); //new line
     // @SuppressWarnings("deprecation")

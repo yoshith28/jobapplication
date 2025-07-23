@@ -28,6 +28,10 @@ public class MyUserDetailsService implements UserDetailsService{
         //     user.getPassword(),
         //     Collections.singletonList(new SimpleGrantedAuthority("ROLE_"+ user.getRole()))
         // );
+        if(user == null) {
+            throw new UsernameNotFoundException("User not found");
+        }
+
         return new UserPrinciple(user);
         
     }
