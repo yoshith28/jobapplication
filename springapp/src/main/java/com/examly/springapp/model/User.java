@@ -29,8 +29,7 @@ private List<Job> jobs;
 @OneToMany(mappedBy = "user")
 @JsonIgnore
 private List<Application> applications;
-// @OneToOne(mappedBy = "user")
-// private UserProfile userProfile;
+
 
 public long getUserId() {
     return userId;

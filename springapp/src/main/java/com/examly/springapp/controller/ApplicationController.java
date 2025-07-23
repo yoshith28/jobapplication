@@ -15,14 +15,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.model.Application;
-import com.examly.springapp.model.Job;
+import com.examly.springapp.service.ApplicationService;
 import com.examly.springapp.service.ApplicationServiceImpl;
 
 @RestController
 @CrossOrigin("*")
 public class ApplicationController {
 @Autowired
-ApplicationServiceImpl applicationServiceImpl;
+ApplicationService applicationServiceImpl;
 
 @PostMapping("/api/applications")
 public ResponseEntity<?> saveApplication(@RequestBody Application application){
