@@ -64,6 +64,7 @@ export class AddJobComponent implements OnInit {
   }
 
   clearForm(): void {
-    this.job = { jobId: 0, title: '', description: '', company: '', location: '' };
+    this.job = { jobId: 0,
+      title: '', description: '', company: '', location: '' };
   }
 }

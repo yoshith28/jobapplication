@@ -20,7 +20,7 @@ export class AuthService {
     return !!localStorage.getItem('token');
   }
 
-  login(credentials: any): Observable<any> {
+  login(credentials: any): Observable<any> {              //called
     return this.http.post(`${this.baseUrl}/login`, credentials);
   }
 

@@ -13,8 +13,8 @@ import { AuthService } from 'src/app/services/auth.service';
 export class LoginComponent implements OnInit {
   user: any = {
     username : '',
-    email: '',
-    password: ''
+    password: '',
+    role: ''
   };
   errorMessage = '';
 
@@ -38,7 +38,6 @@ export class LoginComponent implements OnInit {
         localStorage.setItem('token', res.token);
         localStorage.setItem('userRole', res.role);
         localStorage.setItem('userId', res.id);
-        localStorage.setItem('userName', res.username); // If needed
         this.router.navigate(['/home']);
       },
       error: () => {
