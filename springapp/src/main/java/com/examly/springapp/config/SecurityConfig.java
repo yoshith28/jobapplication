@@ -35,26 +35,26 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
-        .cors(cors -> {
-                    cors.configurationSource(new CorsConfigurationSource() { 
-                        @Override
-                        public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
+        // .cors(cors -> {
+        //             cors.configurationSource(new CorsConfigurationSource() { 
+        //                 @Override
+        //                 public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
 
-                            CorsConfiguration cfg = new CorsConfiguration();
+        //                     CorsConfiguration cfg = new CorsConfiguration();
 
-                            cfg.setAllowedOriginPatterns(Collections.singletonList("*"));
-                            cfg.setAllowedOriginPatterns(Collections.singletonList("https://8081-aeecdbdbcb329136753cdfbcccefone.project.examly.io"));
-                            cfg.setAllowedMethods(Collections.singletonList("*"));
+        //                     cfg.setAllowedOriginPatterns(Collections.singletonList("*"));
+        //                     cfg.setAllowedOriginPatterns(Collections.singletonList("https://8081-aeecdbdbcb329136753cdfbcccefone.project.examly.io"));
+        //                     cfg.setAllowedMethods(Collections.singletonList("*"));
         
-                            cfg.setAllowCredentials(true);
-                            cfg.setAllowedHeaders(Collections.singletonList("*"));
-                            cfg.setExposedHeaders(Arrays.asList("Authorization"));
+        //                     cfg.setAllowCredentials(true);
+        //                     cfg.setAllowedHeaders(Collections.singletonList("*"));
+        //                     cfg.setExposedHeaders(Arrays.asList("Authorization"));
 
-                            return cfg;
+        //                     return cfg;
 
-                        }
-                    });
-                })
+        //                 }
+        //             });
+        //         })
 
 
                 .authorizeHttpRequests(auth -> auth
