@@ -1,9 +1,9 @@
 
 import { Component, Inject, Injectable, OnInit, Optional } from '@angular/core';
-import { Router } from '@angular/router';
+// import { Router } from '@angular/router';
 import { JobService } from 'src/app/services/job.service';
 import { ApplicationService } from 'src/app/services/application.service';
-import { Application } from 'src/app/models/application.model';
+// import { Application } from 'src/app/models/application.model';
 
 @Component({
   selector: 'app-my-application',
