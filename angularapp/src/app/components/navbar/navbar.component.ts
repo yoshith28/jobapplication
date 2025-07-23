@@ -19,8 +19,7 @@ export class NavbarComponent implements OnInit {
   ngOnInit(): void {
     const token = localStorage.getItem('token');
     this.isLoggedin = !!token;
-
-    this.userName = localStorage.getItem('userName'); // <-- key must be correct
+    this.userName = localStorage.getItem('username'); // <-- key must be correct
     this.userRole = localStorage.getItem('userRole');
   }
 

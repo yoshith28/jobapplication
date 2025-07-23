@@ -46,16 +46,11 @@ export class JobListComponent implements OnInit {
   deleteJob(id: number): void {
     
     this.jobService.deleteJob(id).subscribe(()=>{
-      console.log("*****************************************")
+      console.log(`Job with ID ${id} deleted.`);
       this.loadJobs();
     });
     
-    console.log(`Job with ID ${id} deleted.`);
   }
-
-  // viewJobApplications(id: number): void {
-  //   this.router.navigate(['/application-details', id]);
-  // }
 
   applyForJob(jobId : number) {
     console.log(jobId);

@@ -21,11 +21,7 @@ export class AddJobComponent implements OnInit {
   errorMessage = '';
   isEditMode = false;
 
-  constructor(
-    private route: ActivatedRoute,
-    private jobService: JobService,
-    private router: Router
-  ) { }
+  constructor( private route: ActivatedRoute, private jobService: JobService, private router: Router) { }
 
   ngOnInit(): void {
     const jobId = Number(this.route.snapshot.paramMap.get('id'));
@@ -42,7 +38,7 @@ export class AddJobComponent implements OnInit {
     });
   }
 
-  saveJob(): void {
+  saveJob(): void {  //called
     if (this.isEditMode) {
       this.jobService.updateJob(this.job.jobId,this.job).subscribe({
         next: () => {
@@ -55,7 +51,7 @@ export class AddJobComponent implements OnInit {
       this.jobService.createJob(this.job).subscribe({
         next: () => {
           this.successMessage = 'Job added successfully';
-          console.log("**************************")
+          console.log("Job added")
           this.clearForm();
         },
         error: () => this.errorMessage = 'Failed to add job'
@@ -64,7 +60,12 @@ export class AddJobComponent implements OnInit {
   }
 
   clearForm(): void {
-    this.job = { jobId: 0,
-      title: '', description: '', company: '', location: '' };
+    this.job = { 
+      jobId: 0,
+      title: '',
+      description: '', 
+      company: '', 
+      location: '' 
+    };
   }
 }

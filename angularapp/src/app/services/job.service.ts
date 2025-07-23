@@ -20,7 +20,7 @@ export class JobService {
     return this.http.get<any[]>(`${this.baseUrl}`);
   }
 
-  getJobById(id: number): Observable<any> {
+  getJobById(id: number): Observable<any> {             //called
     return this.http.get<any>(`${this.baseUrl}/${id}`);
   }
 
@@ -28,11 +28,11 @@ export class JobService {
     return this.http.get<any[]>(`${this.baseUrl}/user/${userId}`);
   }
 
-  createJob(job: any): Observable<any> {
+  createJob(job: any): Observable<any> {          //called
     return this.http.post(`${this.baseUrl}`, job);
   }
 
-  updateJob(id: number, job: any): Observable<any> {
+  updateJob(id: number, job: any): Observable<any> {    //called
     return this.http.put(`${this.baseUrl}/${id}`, job);
   }
 
