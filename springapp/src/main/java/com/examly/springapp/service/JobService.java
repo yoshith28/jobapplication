@@ -19,7 +19,7 @@ public interface JobService {
 
     public boolean deleteJob(int jobId);
 
-    public List<Job> getJobByUserId(long userId);
+    // public List<Job> getJobByUserId(long userId);
 }
 
 

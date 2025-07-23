@@ -35,11 +35,11 @@ public class JobController {
         return ResponseEntity.status(404).body(null);
     }
 
-    @PostMapping("/api/jobs/{userId}")
-    public ResponseEntity<?> createJobByAdmin(@RequestBody Job job,@PathVariable long userId) {
-        job = jobServiceImpl.createJobByAdmin(job,userId);
-        return ResponseEntity.status(201).body(job);
-    }
+    // @PostMapping("/api/jobs/{userId}")
+    // public ResponseEntity<?> createJobByAdmin(@RequestBody Job job,@PathVariable long userId) {
+    //     job = jobServiceImpl.createJobByAdmin(job,userId);
+    //     return ResponseEntity.status(201).body(job);
+    // }
 
     @PutMapping("/api/jobs/{jobId}")
     public ResponseEntity<?> updateJob(@RequestBody Job job, @PathVariable int jobId) {
@@ -71,36 +71,36 @@ public class JobController {
         return ResponseEntity.status(404).body("Job not exists to delete");
     }
 
-    @GetMapping("/api/jobs/user/{userId}")
-    public ResponseEntity<?> getJobByUserId(@PathVariable long userId){
-        List<Job> list=jobServiceImpl.getJobByUserId(userId);
-        if(!list.isEmpty())
-        return ResponseEntity.status(200).body(list);
-        return ResponseEntity.status(404).body("There are no jobs");
-    }
+    // @GetMapping("/api/jobs/user/{userId}")
+    // public ResponseEntity<?> getJobByUserId(@PathVariable long userId){
+    //     List<Job> list=jobServiceImpl.getJobByUserId(userId);
+    //     if(!list.isEmpty())
+    //     return ResponseEntity.status(200).body(list);
+    //     return ResponseEntity.status(404).body("There are no jobs");
+    // }
 
-    @GetMapping("/api/jobs/location/{location}")
-    public ResponseEntity<?> getJobsByLocations(@PathVariable String location){
-        List<Job> list=jobServiceImpl.getJobsByLocations(location);
-        if(!list.isEmpty())
-        return ResponseEntity.status(200).body(list);
-        return ResponseEntity.status(404).body("There are no jobs");
-    }
+    // @GetMapping("/api/jobs/location/{location}")
+    // public ResponseEntity<?> getJobsByLocations(@PathVariable String location){
+    //     List<Job> list=jobServiceImpl.getJobsByLocations(location);
+    //     if(!list.isEmpty())
+    //     return ResponseEntity.status(200).body(list);
+    //     return ResponseEntity.status(404).body("There are no jobs");
+    // }
 
 
-    @GetMapping("/api/jobs/type/{jobType}")
-    public ResponseEntity<?> getJobsByType(@PathVariable String jobType){
-        List<Job> list=jobServiceImpl.getJobsByType(jobType);
-        if(!list.isEmpty())
-        return ResponseEntity.status(200).body(list);
-        return ResponseEntity.status(404).body("There are no jobs");
-    }
+    // @GetMapping("/api/jobs/type/{jobType}")
+    // public ResponseEntity<?> getJobsByType(@PathVariable String jobType){
+    //     List<Job> list=jobServiceImpl.getJobsByType(jobType);
+    //     if(!list.isEmpty())
+    //     return ResponseEntity.status(200).body(list);
+    //     return ResponseEntity.status(404).body("There are no jobs");
+    // }
     // extra
-    @PutMapping("/api/jobs/user/{jobId}")
-    public ResponseEntity<?> updateJobByAdmin(@RequestBody Job job, @PathVariable int jobId) {
-        job = jobServiceImpl.updateJobByAdmin(job, jobId);
-        return ResponseEntity.status(200).body(job);
-    }
+    // @PutMapping("/api/jobs/user/{jobId}")
+    // public ResponseEntity<?> updateJobByAdmin(@RequestBody Job job, @PathVariable int jobId) {
+    //     job = jobServiceImpl.updateJobByAdmin(job, jobId);
+    //     return ResponseEntity.status(200).body(job);
+    // }
 
 }
 

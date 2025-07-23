@@ -52,53 +52,53 @@ public class JobServiceImpl implements JobService {
         }
         return false;
     }
-    @Override
-    // extra
-    public List<Job> getJobByUserId(long userId) {
-       User user=userRepo.findById(userId).orElse(null);
-       if(user==null){
-        throw new UserNotExists("user not found");
-       }
-       return user.getJobs();
-    }
-    public List<Job> getJobsByLocations(String location) {
-      return jobRepository.getJobsByLocations(location);
-    }
-    public List<Job> getJobsBySalary(double minsalary,double maxsalary) {
-        return jobRepository.getJobsBySalary(minsalary,maxsalary);
-    }
-    public List<Job> getJobsByType(String jobType) {
-        return jobRepository.getJobsByType(jobType);
-    }
-    //extra
-    public Job createJobByAdmin(Job job, long userId) {
+    // @Override
+    // // extra
+    // public List<Job> getJobByUserId(long userId) {
+    //    User user=userRepo.findById(userId).orElse(null);
+    //    if(user==null){
+    //     throw new UserNotExists("user not found");
+    //    }
+    //    return user.getJobs();
+    // }
+    // public List<Job> getJobsByLocations(String location) {
+    //   return jobRepository.getJobsByLocations(location);
+    // }
+    // public List<Job> getJobsBySalary(double minsalary,double maxsalary) {
+    //     return jobRepository.getJobsBySalary(minsalary,maxsalary);
+    // }
+    // public List<Job> getJobsByType(String jobType) {
+    //     return jobRepository.getJobsByType(jobType);
+    // }
+    // //extra
+    // public Job createJobByAdmin(Job job, long userId) {
         
 
-        User existingAdmin=userRepo.findById(userId).orElse(null);
+    //     User existingAdmin=userRepo.findById(userId).orElse(null);
         
-        if(existingAdmin==null){
-            throw new UserNotExists("Admin not exists");
-        }
-        if(existingAdmin.getRole().equals("user")){
-            throw new InvalidUserException("Invalid user to post the job");
-        }
-        job.setPostedDate(LocalDate.now());
-        if(job.getDeadline().isBefore(job.getPostedDate())){
-            throw new InvalidDateException("DeadLine is invalid");
-        }
-        job.setUser(existingAdmin);
-        return jobRepository.save(job);
-    }
-    // extra
-    public Job updateJobByAdmin(Job job, int jobId) {
-       Job existingJob=jobRepository.findById(jobId).orElse(null);
-       if(existingJob==null){
-        throw new JobNotFoundException("Job not found");
-       }
-       job.setJobId(jobId);
-       job.setUser(existingJob.getUser());
-       return jobRepository.save(job);
-    }
+    //     if(existingAdmin==null){
+    //         throw new UserNotExists("Admin not exists");
+    //     }
+    //     if(existingAdmin.getRole().equals("user")){
+    //         throw new InvalidUserException("Invalid user to post the job");
+    //     }
+    //     job.setPostedDate(LocalDate.now());
+    //     if(job.getDeadline().isBefore(job.getPostedDate())){
+    //         throw new InvalidDateException("DeadLine is invalid");
+    //     }
+    //     job.setUser(existingAdmin);
+    //     return jobRepository.save(job);
+    // }
+    // // extra
+    // public Job updateJobByAdmin(Job job, int jobId) {
+    //    Job existingJob=jobRepository.findById(jobId).orElse(null);
+    //    if(existingJob==null){
+    //     throw new JobNotFoundException("Job not found");
+    //    }
+    //    job.setJobId(jobId);
+    //    job.setUser(existingJob.getUser());
+    //    return jobRepository.save(job);
+    // }
 
 }
 
