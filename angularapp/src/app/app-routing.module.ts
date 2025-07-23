@@ -24,7 +24,7 @@ const routes: Routes = [
   {path:'application-details/:id', component:ApplicationDetailsComponent},
   {path:'navbar', component:NavbarComponent},
   {path:'job-application/:id', component:JobApplicationComponent},
-  {path:'register', component:RegisterComponent, pathMatch:'full'}
+  {path:'', component:RegisterComponent}
   // {path:'**', redirectTo:'/login'}
 ];
 
