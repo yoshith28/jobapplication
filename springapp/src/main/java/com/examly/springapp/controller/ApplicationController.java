@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.examly.springapp.model.Application;
 import com.examly.springapp.service.ApplicationService;
-import com.examly.springapp.service.ApplicationServiceImpl;
 
 @RestController
 @CrossOrigin("*")
@@ -24,11 +23,11 @@ public class ApplicationController {
 @Autowired
 ApplicationService applicationServiceImpl;
 
-@PostMapping("/api/applications")
-public ResponseEntity<?> saveApplication(@RequestBody Application application){
-    application=applicationServiceImpl.saveApplication(application);
-    return ResponseEntity.status(201).body(application);
-}
+// @PostMapping("/api/applications")
+// public ResponseEntity<?> saveApplication(@RequestBody Application application){
+//     application=applicationServiceImpl.saveApplication(application);
+//     return ResponseEntity.status(201).body(application);
+// }
 
 @PostMapping("/api/applications/{jobId}/{userId}")
 public ResponseEntity<?> createApplicationByUser(@RequestBody Application application,@PathVariable int jobId,@PathVariable long userId){
@@ -36,13 +35,13 @@ public ResponseEntity<?> createApplicationByUser(@RequestBody Application applic
     return ResponseEntity.status(201).body(application);
 }
 
-@GetMapping("api/applications")
+@GetMapping("api/applications")                   //there not called
 public ResponseEntity<?> getAllApplications(){
     List<Application> list=applicationServiceImpl.getAllApplications();
     return ResponseEntity.status(200).body(list);
 }
 
-@GetMapping("api/applications/{id}")
+@GetMapping("api/applications/{id}")            //called
 public ResponseEntity<?> getApplicationById(@PathVariable int id){
     Application application=applicationServiceImpl.getApplicationById(id);
     return ResponseEntity.status(200).body(application);
