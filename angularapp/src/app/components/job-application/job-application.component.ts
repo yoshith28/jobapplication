@@ -1,5 +1,3 @@
-
-
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -35,7 +33,7 @@ export class JobApplicationComponent implements OnInit {
       this.rt.navigate(['/my-application']);
     },
     (error)=>{
-      alert('Already applied to this job');
+      alert('You have already applied for this job');
       console.log(error);
       
     })
