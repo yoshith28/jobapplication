@@ -63,8 +63,10 @@ public ResponseEntity<?> deleteApplication(@PathVariable int id){
    @GetMapping("/api/applications/user/{userId}")
     public ResponseEntity<?> getApplicationsByUserId(@PathVariable long userId){
         List<Application> list=applicationServiceImpl.getApplicationsByUserId(userId);
-        if(!list.isEmpty())
-        return ResponseEntity.status(200).body(list);
+        if(!list.isEmpty()) {
+            
+            return ResponseEntity.status(200).body(list);
+        }
         return ResponseEntity.status(404).body("There are no applications");
     }
 //extra
