@@ -67,14 +67,14 @@ public ResponseEntity<?> deleteApplication(@PathVariable int id){
         return ResponseEntity.status(200).body(list);
         return ResponseEntity.status(404).body("There are no applications");
     }
-
+//extra
     @GetMapping("/api/applications/job/{jobId}")
     public ResponseEntity<?> getAllApplicationByJobId(@PathVariable int jobId){
         List<Application> list=applicationServiceImpl.getAllApplicationsByJobId(jobId);
         return ResponseEntity.status(200).body(list);
     }
 
-    @PutMapping("api/applications/status/{id}")
+    @PutMapping("api/applications/status/{id}")     //called
 public ResponseEntity<?> updateApplicationStatus(@RequestBody Application application,@PathVariable int id){
      application=applicationServiceImpl.updateApplicationStatus(id,application);
      return ResponseEntity.status(200).body(application);

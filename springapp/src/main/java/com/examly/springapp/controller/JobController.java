@@ -28,7 +28,7 @@ public class JobController {
     @Autowired
     UserService userServiceImpl;
 
-    @PostMapping("/api/jobs")
+    @PostMapping("/api/jobs")       //called
     public ResponseEntity<?> createJob(@RequestBody Job job) {
         job = jobServiceImpl.createJob(job);
         if(job!=null) {
@@ -39,13 +39,13 @@ public class JobController {
     }
 
 
-    @PutMapping("/api/jobs/{jobId}")
+    @PutMapping("/api/jobs/{jobId}")        //called
     public ResponseEntity<?> updateJob(@RequestBody Job job, @PathVariable int jobId) {
         job = jobServiceImpl.updateJob(job, jobId);
         return ResponseEntity.status(200).body(job);
     }
 
-    @GetMapping("/api/jobs")
+    @GetMapping("/api/jobs")            //called
     public ResponseEntity<?> getAllJobs() {
         List<Job> list = jobServiceImpl.getAllJobs();
         if(!list.isEmpty()) {
@@ -55,7 +55,7 @@ public class JobController {
         return ResponseEntity.status(404).body("no jobs found");
     }
 
-    @GetMapping("/api/jobs/{jobId}")
+    @GetMapping("/api/jobs/{jobId}")        //called
     public ResponseEntity<?> getJobById(@PathVariable int jobId) {
         Job job = jobServiceImpl.getJobById(jobId);
         if(job!=null) {
@@ -65,7 +65,7 @@ public class JobController {
         return ResponseEntity.status(404).body("Job not found");
     }
 
-    @DeleteMapping("/api/jobs/{jobId}")
+    @DeleteMapping("/api/jobs/{jobId}")     //called
     public ResponseEntity<?> deleteJob(@PathVariable int jobId) {
         boolean flag = jobServiceImpl.deleteJob(jobId);
         if(flag) {

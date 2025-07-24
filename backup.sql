@@ -107,7 +107,7 @@ CREATE TABLE `user` (
   `username` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `UK_sb8bbouer5wak8vyiiy4pf2bx` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -116,7 +116,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (1,'$2a$10$1QD.5jALIo2Ty5c4kEYBvelIwuQ/FIhe2a3m0Gch2co/hw1GgkaPe','ADMIN','yoshith28'),(2,'$2a$10$j.a2Vc7hEUKfkxsDZCagXuRLUE2ZxE9ljJjBSfOD1WOxYvBWXLvmq','USER','Manish'),(3,'$2a$10$vdO7hixPLvnxVwFTdbpizuV64aazmplrKQikzqiOuRXeH.CTr09ti','USER','anish'),(4,'$2a$10$lAP0bpTDF1jg0a33/WkIbOEdjj37Nd564i62SkSe4p2ArxY1CH5Iy','USER','hari');
+INSERT INTO `user` VALUES (1,'$2a$10$1QD.5jALIo2Ty5c4kEYBvelIwuQ/FIhe2a3m0Gch2co/hw1GgkaPe','ADMIN','yoshith28'),(2,'$2a$10$j.a2Vc7hEUKfkxsDZCagXuRLUE2ZxE9ljJjBSfOD1WOxYvBWXLvmq','USER','Manish'),(3,'$2a$10$vdO7hixPLvnxVwFTdbpizuV64aazmplrKQikzqiOuRXeH.CTr09ti','USER','anish'),(4,'$2a$10$lAP0bpTDF1jg0a33/WkIbOEdjj37Nd564i62SkSe4p2ArxY1CH5Iy','USER','hari'),(5,'$2a$10$sRlJKX5d3/DX.z1TuCwI6O83tWTh7Y20bVNqlwQjpt8fzKjP4p.Ny','USER','vignesh');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -129,4 +129,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-07-24  6:34:04
+-- Dump completed on 2025-07-24  6:49:03
