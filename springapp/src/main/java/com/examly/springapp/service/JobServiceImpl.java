@@ -7,10 +7,6 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.examly.springapp.exception.InvalidDateException;
-import com.examly.springapp.exception.InvalidUserException;
-import com.examly.springapp.exception.JobNotFoundException;
-import com.examly.springapp.exception.UserNotExists;
 import com.examly.springapp.model.Job;
 import com.examly.springapp.repository.JobRepository;
 import com.examly.springapp.repository.UserRepo;
