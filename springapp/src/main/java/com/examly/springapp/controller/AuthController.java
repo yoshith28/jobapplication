@@ -20,7 +20,7 @@ import com.examly.springapp.service.UserService;
 
 @RestController
 @RequestMapping("/api/user")
-@CrossOrigin("*")
+// @CrossOrigin("*")
 public class AuthController {
     
     @Autowired

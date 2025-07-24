@@ -20,7 +20,7 @@ import com.examly.springapp.service.UserService;
 import com.examly.springapp.service.UserServiceImpl;
 
 @RestController
-@CrossOrigin("*")
+// @CrossOrigin("*")
 public class JobController {
 
     @Autowired

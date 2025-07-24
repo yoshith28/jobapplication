@@ -18,7 +18,7 @@ import com.examly.springapp.model.Application;
 import com.examly.springapp.service.ApplicationService;
 
 @RestController
-@CrossOrigin("*")
+// @CrossOrigin("*")
 public class ApplicationController {
 @Autowired
 ApplicationService applicationServiceImpl;
